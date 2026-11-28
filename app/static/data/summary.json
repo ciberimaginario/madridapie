@@ -1,0 +1,1130 @@
+{
+  "metadata": {
+    "generado": "2026-05-02T10:28:58",
+    "periodo": "2019-2025",
+    "n_personas_implicadas": 304061,
+    "n_accidentes_unicos": 137225,
+    "n_peatones": 10891,
+    "n_fallecidos": 205,
+    "n_graves": 3575,
+    "n_barrios": 131,
+    "n_distritos": 21,
+    "porc_asignacion_spatial_join": 99.9
+  },
+  "hallazgos_clave": {
+    "ratio_pct_peatones_worst_best": 6.85,
+    "pct_peatones_max": 7.56,
+    "pct_peatones_min": 1.1,
+    "ratio_severidad_worst_best": 7.29,
+    "severidad_max": 24.0,
+    "severidad_min": 3.3
+  },
+  "correlaciones_principales": {
+    "pct_peatones_vs_renta_hogares": {
+      "var": "renta_hogares",
+      "r": -0.435,
+      "r2": 0.1892,
+      "p": 2.082091997851162e-07,
+      "n": 131,
+      "sig": true
+    },
+    "pct_peatones_vs_renta_persona": {
+      "var": "renta_persona",
+      "r": -0.3709,
+      "r2": 0.1375,
+      "p": 1.2965366794380412e-05,
+      "n": 131,
+      "sig": true
+    },
+    "pct_peatones_vs_vulnerab": {
+      "var": "indice_vuln",
+      "r": 0.3336,
+      "r2": 0.1113,
+      "p": 9.865700345117483e-05,
+      "n": 131,
+      "sig": true
+    },
+    "severidad_vs_renta_persona": {
+      "var": "renta_persona",
+      "r": 0.3466,
+      "r2": 0.1202,
+      "p": 4.9957661279087555e-05,
+      "n": 131,
+      "sig": true
+    },
+    "severidad_vs_vulnerab": {
+      "var": "indice_vuln",
+      "r": -0.335,
+      "r2": 0.1122,
+      "p": 9.178613003804078e-05,
+      "n": 131,
+      "sig": true
+    }
+  },
+  "correlaciones_completas": {
+    "pct_peatones": [
+      {
+        "var": "renta_persona",
+        "r": -0.3709,
+        "r2": 0.1375,
+        "p": 1.2965366794380412e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "renta_hogares",
+        "r": -0.435,
+        "r2": 0.1892,
+        "p": 2.082091997851162e-07,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "tasa_paro",
+        "r": 0.2992,
+        "r2": 0.0895,
+        "p": 0.0005169469427296068,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "indice_vuln",
+        "r": 0.3336,
+        "r2": 0.1113,
+        "p": 9.865700345117483e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_hab_ha",
+        "r": 0.3996,
+        "r2": 0.1597,
+        "p": 2.2580392691030156e-06,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_migrantes",
+        "r": 0.4247,
+        "r2": 0.1804,
+        "p": 4.27905313076165e-07,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_mayores_65",
+        "r": -0.1217,
+        "r2": 0.0148,
+        "p": 0.16604113707651103,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "tam_hogar",
+        "r": -0.1454,
+        "r2": 0.0212,
+        "p": 0.09740944775827436,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "ancho_medio_pond",
+        "r": -0.3194,
+        "r2": 0.102,
+        "p": 0.00020050786932035173,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "n_carriles_pond",
+        "r": -0.4203,
+        "r2": 0.1767,
+        "p": 5.786863978148001e-07,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_3plus_carriles",
+        "r": -0.4262,
+        "r2": 0.1816,
+        "p": 3.8767613509691793e-07,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_unico_carril",
+        "r": 0.3476,
+        "r2": 0.1208,
+        "p": 4.750504677875767e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_cruces_km2",
+        "r": 0.1105,
+        "r2": 0.0122,
+        "p": 0.20910241119393536,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "intensidad_media",
+        "r": -0.5543,
+        "r2": 0.3073,
+        "p": 9.392457527146608e-12,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "intensidad_hora_punta",
+        "r": -0.5908,
+        "r2": 0.3491,
+        "p": 1.7014784769670613e-13,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "carga_media",
+        "r": -0.2986,
+        "r2": 0.0892,
+        "p": 0.0005874405648376705,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "ocupacion_media",
+        "r": -0.0745,
+        "r2": 0.0055,
+        "p": 0.4014347266775641,
+        "n": 129,
+        "sig": false
+      },
+      {
+        "var": "vmed_pond",
+        "r": -0.5763,
+        "r2": 0.3322,
+        "p": 1.4670119718398267e-05,
+        "n": 49,
+        "sig": true
+      }
+    ],
+    "severidad_por_mil": [
+      {
+        "var": "renta_persona",
+        "r": 0.3466,
+        "r2": 0.1202,
+        "p": 4.9957661279087555e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "renta_hogares",
+        "r": 0.3051,
+        "r2": 0.0931,
+        "p": 0.0003956274082674977,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "tasa_paro",
+        "r": -0.2575,
+        "r2": 0.0663,
+        "p": 0.0029880329189735395,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "indice_vuln",
+        "r": -0.335,
+        "r2": 0.1122,
+        "p": 9.178613003804078e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_hab_ha",
+        "r": 0.0547,
+        "r2": 0.003,
+        "p": 0.5350003707106835,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_migrantes",
+        "r": -0.3229,
+        "r2": 0.1042,
+        "p": 0.00016918094842019495,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_mayores_65",
+        "r": 0.0318,
+        "r2": 0.001,
+        "p": 0.7183905712048189,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "tam_hogar",
+        "r": -0.1871,
+        "r2": 0.035,
+        "p": 0.03238685098656751,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "ancho_medio_pond",
+        "r": 0.0736,
+        "r2": 0.0054,
+        "p": 0.40370928483111657,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "n_carriles_pond",
+        "r": 0.2325,
+        "r2": 0.054,
+        "p": 0.007537500097249135,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_3plus_carriles",
+        "r": 0.1689,
+        "r2": 0.0285,
+        "p": 0.053760927022773596,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_calles_unico_carril",
+        "r": -0.2599,
+        "r2": 0.0675,
+        "p": 0.0027232554144477655,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_cruces_km2",
+        "r": 0.1928,
+        "r2": 0.0372,
+        "p": 0.02737647914760664,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "intensidad_media",
+        "r": 0.1828,
+        "r2": 0.0334,
+        "p": 0.03815701413518023,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "intensidad_hora_punta",
+        "r": 0.1739,
+        "r2": 0.0303,
+        "p": 0.04869494404798773,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "carga_media",
+        "r": 0.2282,
+        "r2": 0.0521,
+        "p": 0.009286239293427557,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "ocupacion_media",
+        "r": 0.1142,
+        "r2": 0.013,
+        "p": 0.19761113022690352,
+        "n": 129,
+        "sig": false
+      },
+      {
+        "var": "vmed_pond",
+        "r": 0.1337,
+        "r2": 0.0179,
+        "p": 0.35969212457935856,
+        "n": 49,
+        "sig": false
+      }
+    ],
+    "tasa_peaton_1000_ano": [
+      {
+        "var": "renta_persona",
+        "r": 0.1128,
+        "r2": 0.0127,
+        "p": 0.1995081390204599,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "renta_hogares",
+        "r": 0.0618,
+        "r2": 0.0038,
+        "p": 0.4831678497233564,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "tasa_paro",
+        "r": -0.0982,
+        "r2": 0.0096,
+        "p": 0.26438088205612553,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "indice_vuln",
+        "r": -0.1192,
+        "r2": 0.0142,
+        "p": 0.17506039367454154,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "densidad_hab_ha",
+        "r": -0.1491,
+        "r2": 0.0222,
+        "p": 0.08911066229052422,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_migrantes",
+        "r": 0.0259,
+        "r2": 0.0007,
+        "p": 0.7691733892929585,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_mayores_65",
+        "r": -0.0785,
+        "r2": 0.0062,
+        "p": 0.37254549726220537,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "tam_hogar",
+        "r": -0.1767,
+        "r2": 0.0312,
+        "p": 0.04354437283266991,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "ancho_medio_pond",
+        "r": 0.121,
+        "r2": 0.0146,
+        "p": 0.16867289356559045,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "n_carriles_pond",
+        "r": 0.2286,
+        "r2": 0.0523,
+        "p": 0.008619588356064554,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_3plus_carriles",
+        "r": 0.1617,
+        "r2": 0.0261,
+        "p": 0.06507848922142906,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_calles_unico_carril",
+        "r": -0.1718,
+        "r2": 0.0295,
+        "p": 0.0498014754192102,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_cruces_km2",
+        "r": 0.0112,
+        "r2": 0.0001,
+        "p": 0.8993735507602953,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "intensidad_media",
+        "r": 0.32,
+        "r2": 0.1024,
+        "p": 0.00021868897619182494,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "intensidad_hora_punta",
+        "r": 0.2714,
+        "r2": 0.0737,
+        "p": 0.0018643169904443454,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "carga_media",
+        "r": 0.241,
+        "r2": 0.0581,
+        "p": 0.005936518421195723,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "ocupacion_media",
+        "r": 0.2321,
+        "r2": 0.0539,
+        "p": 0.00813189485879294,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "vmed_pond",
+        "r": 0.0123,
+        "r2": 0.0002,
+        "p": 0.9329780853023664,
+        "n": 49,
+        "sig": false
+      }
+    ],
+    "tasa_total_1000_ano": [
+      {
+        "var": "renta_persona",
+        "r": 0.2207,
+        "r2": 0.0487,
+        "p": 0.01129584967889794,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "renta_hogares",
+        "r": 0.212,
+        "r2": 0.0449,
+        "p": 0.015068256955189176,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "tasa_paro",
+        "r": -0.1873,
+        "r2": 0.0351,
+        "p": 0.03213732872757124,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "indice_vuln",
+        "r": -0.2238,
+        "r2": 0.0501,
+        "p": 0.010183664110718423,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_hab_ha",
+        "r": -0.2867,
+        "r2": 0.0822,
+        "p": 0.0009004828409671146,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_migrantes",
+        "r": -0.126,
+        "r2": 0.0159,
+        "p": 0.15153581796528287,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "pct_mayores_65",
+        "r": -0.025,
+        "r2": 0.0006,
+        "p": 0.7768524176146194,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "tam_hogar",
+        "r": -0.0604,
+        "r2": 0.0036,
+        "p": 0.49337909855797,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "ancho_medio_pond",
+        "r": 0.1809,
+        "r2": 0.0327,
+        "p": 0.038621038250239166,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "n_carriles_pond",
+        "r": 0.3572,
+        "r2": 0.1276,
+        "p": 2.8073206137077087e-05,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_3plus_carriles",
+        "r": 0.3015,
+        "r2": 0.0909,
+        "p": 0.0004669258095718976,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "pct_calles_unico_carril",
+        "r": -0.2916,
+        "r2": 0.085,
+        "p": 0.0007261680438911444,
+        "n": 131,
+        "sig": true
+      },
+      {
+        "var": "densidad_cruces_km2",
+        "r": -0.0522,
+        "r2": 0.0027,
+        "p": 0.5535320233018154,
+        "n": 131,
+        "sig": false
+      },
+      {
+        "var": "intensidad_media",
+        "r": 0.5403,
+        "r2": 0.2919,
+        "p": 3.874772452576049e-11,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "intensidad_hora_punta",
+        "r": 0.5197,
+        "r2": 0.2701,
+        "p": 2.777719090885774e-10,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "carga_media",
+        "r": 0.314,
+        "r2": 0.0986,
+        "p": 0.00029066990704428665,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "ocupacion_media",
+        "r": 0.1778,
+        "r2": 0.0316,
+        "p": 0.04382125370471061,
+        "n": 129,
+        "sig": true
+      },
+      {
+        "var": "vmed_pond",
+        "r": 0.2392,
+        "r2": 0.0572,
+        "p": 0.09789811747067219,
+        "n": 49,
+        "sig": false
+      }
+    ]
+  },
+  "gini": {
+    "pct_peatones": 0.2072,
+    "severidad_por_mil": 0.1626,
+    "tasa_peaton_1000": 0.3381,
+    "renta_persona": 0.1986
+  },
+  "modelo_ols": {
+    "pct_peatones": {
+      "r2": 0.5575,
+      "r2_adj": 0.5118,
+      "f_pvalue": 1.1729510430695285e-15,
+      "f_statistic": 12.18,
+      "n": 129,
+      "df_residuals": 116,
+      "df_predictors": 12,
+      "n_significant_predictors": 5,
+      "coefs": [
+        {
+          "var": "const",
+          "beta": 3.7971,
+          "pvalue": 9.748641530504865e-75
+        },
+        {
+          "var": "renta_persona",
+          "beta": 1.0991,
+          "pvalue": 0.007543090363921645
+        },
+        {
+          "var": "renta_hogares",
+          "beta": -0.7682,
+          "pvalue": 0.016398571503867383
+        },
+        {
+          "var": "tasa_paro",
+          "beta": 0.4717,
+          "pvalue": 0.024789373439361686
+        },
+        {
+          "var": "indice_vuln",
+          "beta": -0.4332,
+          "pvalue": 0.14043815758333913
+        },
+        {
+          "var": "densidad_hab_ha",
+          "beta": 0.4391,
+          "pvalue": 0.014201626502456339
+        },
+        {
+          "var": "pct_migrantes",
+          "beta": 0.2902,
+          "pvalue": 0.1089943283170198
+        },
+        {
+          "var": "pct_mayores_65",
+          "beta": -0.0907,
+          "pvalue": 0.400321878593599
+        },
+        {
+          "var": "ancho_medio_pond",
+          "beta": -0.1749,
+          "pvalue": 0.11197054083314474
+        },
+        {
+          "var": "n_carriles_pond",
+          "beta": -0.1686,
+          "pvalue": 0.19976249767927154
+        },
+        {
+          "var": "densidad_cruces_km2",
+          "beta": -0.1843,
+          "pvalue": 0.26700801281682685
+        },
+        {
+          "var": "intensidad_media",
+          "beta": -0.8279,
+          "pvalue": 1.5183623136847968e-06
+        },
+        {
+          "var": "carga_media",
+          "beta": 0.0905,
+          "pvalue": 0.5303307609860769
+        }
+      ]
+    },
+    "severidad_por_mil": {
+      "r2": 0.1917,
+      "r2_adj": 0.1081,
+      "f_pvalue": 0.01172846157246744,
+      "f_statistic": 2.293,
+      "n": 129,
+      "df_residuals": 116,
+      "df_predictors": 12,
+      "n_significant_predictors": 0,
+      "coefs": [
+        {
+          "var": "const",
+          "beta": 12.3671,
+          "pvalue": 9.94823251745896e-71
+        },
+        {
+          "var": "renta_persona",
+          "beta": 0.7605,
+          "pvalue": 0.5965257403658051
+        },
+        {
+          "var": "renta_hogares",
+          "beta": 0.2392,
+          "pvalue": 0.8309632116953616
+        },
+        {
+          "var": "tasa_paro",
+          "beta": 0.9093,
+          "pvalue": 0.21858549764812013
+        },
+        {
+          "var": "indice_vuln",
+          "beta": -0.4603,
+          "pvalue": 0.6571321177762763
+        },
+        {
+          "var": "densidad_hab_ha",
+          "beta": 0.4696,
+          "pvalue": 0.4540304628292493
+        },
+        {
+          "var": "pct_migrantes",
+          "beta": -1.0358,
+          "pvalue": 0.10657510256429911
+        },
+        {
+          "var": "pct_mayores_65",
+          "beta": -0.6428,
+          "pvalue": 0.09416707940096805
+        },
+        {
+          "var": "ancho_medio_pond",
+          "beta": 0.2233,
+          "pvalue": 0.5652079404244433
+        },
+        {
+          "var": "n_carriles_pond",
+          "beta": -0.0278,
+          "pvalue": 0.9522755360510354
+        },
+        {
+          "var": "densidad_cruces_km2",
+          "beta": 0.5132,
+          "pvalue": 0.3827663473204997
+        },
+        {
+          "var": "intensidad_media",
+          "beta": -0.4117,
+          "pvalue": 0.47833748581316343
+        },
+        {
+          "var": "carga_media",
+          "beta": 0.3782,
+          "pvalue": 0.45961758846709067
+        }
+      ]
+    }
+  },
+  "modelo_rf": {
+    "pct_peatones": {
+      "r2_cv_mean": 0.2893,
+      "r2_cv_std": 0.1038,
+      "feature_importance": [
+        {
+          "var": "intensidad_media",
+          "importance": 0.2028
+        },
+        {
+          "var": "n_carriles_pond",
+          "importance": 0.0848
+        },
+        {
+          "var": "densidad_hab_ha",
+          "importance": 0.055
+        },
+        {
+          "var": "ancho_medio_pond",
+          "importance": 0.0388
+        },
+        {
+          "var": "renta_hogares",
+          "importance": 0.0287
+        },
+        {
+          "var": "pct_migrantes",
+          "importance": 0.0253
+        },
+        {
+          "var": "carga_media",
+          "importance": 0.0187
+        },
+        {
+          "var": "pct_mayores_65",
+          "importance": 0.0169
+        },
+        {
+          "var": "densidad_cruces_km2",
+          "importance": 0.0132
+        },
+        {
+          "var": "tasa_paro",
+          "importance": 0.0084
+        },
+        {
+          "var": "renta_persona",
+          "importance": 0.0067
+        },
+        {
+          "var": "indice_vuln",
+          "importance": 0.0024
+        }
+      ]
+    },
+    "severidad_por_mil": {
+      "r2_cv_mean": 0.0195,
+      "r2_cv_std": 0.0888,
+      "feature_importance": [
+        {
+          "var": "renta_hogares",
+          "importance": 0.0543
+        },
+        {
+          "var": "renta_persona",
+          "importance": 0.0411
+        },
+        {
+          "var": "pct_migrantes",
+          "importance": 0.0312
+        },
+        {
+          "var": "densidad_cruces_km2",
+          "importance": 0.0256
+        },
+        {
+          "var": "n_carriles_pond",
+          "importance": 0.0251
+        },
+        {
+          "var": "indice_vuln",
+          "importance": 0.0237
+        },
+        {
+          "var": "densidad_hab_ha",
+          "importance": 0.0185
+        },
+        {
+          "var": "ancho_medio_pond",
+          "importance": 0.0184
+        },
+        {
+          "var": "pct_mayores_65",
+          "importance": 0.0149
+        },
+        {
+          "var": "carga_media",
+          "importance": 0.0126
+        },
+        {
+          "var": "tasa_paro",
+          "importance": 0.0123
+        },
+        {
+          "var": "intensidad_media",
+          "importance": 0.0091
+        }
+      ]
+    }
+  },
+  "top10_pct_peatones": [
+    {
+      "cod_barrio": 16,
+      "nom_barrio": "Sol",
+      "nom_distrito": "Centro",
+      "pct_peatones": 7.558,
+      "renta_persona": 21020.0,
+      "indice_vuln": 0.0076
+    },
+    {
+      "cod_barrio": 34,
+      "nom_barrio": "Ibiza",
+      "nom_distrito": "Retiro",
+      "pct_peatones": 7.55,
+      "renta_persona": 26761.0,
+      "indice_vuln": 0.0061
+    },
+    {
+      "cod_barrio": 203,
+      "nom_barrio": "Amposta",
+      "nom_distrito": "San Blas - Canillejas",
+      "pct_peatones": 6.889,
+      "renta_persona": 10787.0,
+      "indice_vuln": 0.0098
+    },
+    {
+      "cod_barrio": 127,
+      "nom_barrio": "Pradolongo",
+      "nom_distrito": "Usera",
+      "pct_peatones": 6.671,
+      "renta_persona": 9910.0,
+      "indice_vuln": 0.01069
+    },
+    {
+      "cod_barrio": 81,
+      "nom_barrio": "El Pardo",
+      "nom_distrito": "Fuencarral - El Pardo",
+      "pct_peatones": 6.593,
+      "renta_persona": 18296.0,
+      "indice_vuln": 0.00698
+    },
+    {
+      "cod_barrio": 12,
+      "nom_barrio": "Embajadores",
+      "nom_distrito": "Centro",
+      "pct_peatones": 6.316,
+      "renta_persona": 18177.0,
+      "indice_vuln": 0.00819
+    },
+    {
+      "cod_barrio": 211,
+      "nom_barrio": "Alameda de Osuna",
+      "nom_distrito": "Barajas",
+      "pct_peatones": 6.131,
+      "renta_persona": 24417.0,
+      "indice_vuln": 0.00588
+    },
+    {
+      "cod_barrio": 66,
+      "nom_barrio": "Berruguete",
+      "nom_distrito": "Tetuán",
+      "pct_peatones": 5.993,
+      "renta_persona": 15679.0,
+      "indice_vuln": 0.00844
+    },
+    {
+      "cod_barrio": 173,
+      "nom_barrio": "Butarque",
+      "nom_distrito": "Villaverde",
+      "pct_peatones": 5.991,
+      "renta_persona": 13620.0,
+      "indice_vuln": 0.00907
+    },
+    {
+      "cod_barrio": 15,
+      "nom_barrio": "Universidad",
+      "nom_distrito": "Centro",
+      "pct_peatones": 5.78,
+      "renta_persona": 22689.0,
+      "indice_vuln": 0.0075
+    }
+  ],
+  "top10_severidad": [
+    {
+      "cod_barrio": 173,
+      "nom_barrio": "Butarque",
+      "nom_distrito": "Villaverde",
+      "severidad_por_mil": 23.965,
+      "renta_persona": 13620.0,
+      "indice_vuln": 0.00907
+    },
+    {
+      "cod_barrio": 193,
+      "nom_barrio": "Valderrivas",
+      "nom_distrito": "Vicálvaro",
+      "severidad_por_mil": 22.222,
+      "renta_persona": 18168.0,
+      "indice_vuln": 0.00712
+    },
+    {
+      "cod_barrio": 158,
+      "nom_barrio": "Atalaya",
+      "nom_distrito": "Ciudad Lineal",
+      "severidad_por_mil": 21.523,
+      "renta_persona": 33140.0,
+      "indice_vuln": 0.00597
+    },
+    {
+      "cod_barrio": 51,
+      "nom_barrio": "El Viso",
+      "nom_distrito": "Chamartín",
+      "severidad_por_mil": 20.07,
+      "renta_persona": 35797.0,
+      "indice_vuln": 0.00531
+    },
+    {
+      "cod_barrio": 45,
+      "nom_barrio": "Lista",
+      "nom_distrito": "Salamanca",
+      "severidad_por_mil": 19.802,
+      "renta_persona": 28960.0,
+      "indice_vuln": 0.00593
+    },
+    {
+      "cod_barrio": 194,
+      "nom_barrio": "El Cañaveral",
+      "nom_distrito": "Vicálvaro",
+      "severidad_por_mil": 19.178,
+      "renta_persona": 19187.0,
+      "indice_vuln": 0.00762
+    },
+    {
+      "cod_barrio": 164,
+      "nom_barrio": "Pinar del Rey",
+      "nom_distrito": "Hortaleza",
+      "severidad_por_mil": 18.861,
+      "renta_persona": 16824.0,
+      "indice_vuln": 0.00762
+    },
+    {
+      "cod_barrio": 106,
+      "nom_barrio": "Cuatro Vientos",
+      "nom_distrito": "Latina",
+      "severidad_por_mil": 18.785,
+      "renta_persona": 17516.0,
+      "indice_vuln": 0.00781
+    },
+    {
+      "cod_barrio": 82,
+      "nom_barrio": "Fuentelarreina",
+      "nom_distrito": "Fuencarral - El Pardo",
+      "severidad_por_mil": 18.382,
+      "renta_persona": 36195.0,
+      "indice_vuln": 0.00587
+    },
+    {
+      "cod_barrio": 73,
+      "nom_barrio": "Trafalgar",
+      "nom_distrito": "Chamberí",
+      "severidad_por_mil": 17.799,
+      "renta_persona": 26431.0,
+      "indice_vuln": 0.00619
+    }
+  ],
+  "evolucion_anual": [
+    {
+      "year": 2019,
+      "n_total": 49087,
+      "n_peatones": 1808,
+      "n_fallecidos": 34
+    },
+    {
+      "year": 2020,
+      "n_total": 30439,
+      "n_peatones": 1101,
+      "n_fallecidos": 34
+    },
+    {
+      "year": 2021,
+      "n_total": 39356,
+      "n_peatones": 1320,
+      "n_fallecidos": 28
+    },
+    {
+      "year": 2022,
+      "n_total": 44385,
+      "n_peatones": 1628,
+      "n_fallecidos": 22
+    },
+    {
+      "year": 2023,
+      "n_total": 46035,
+      "n_peatones": 1767,
+      "n_fallecidos": 26
+    },
+    {
+      "year": 2024,
+      "n_total": 46556,
+      "n_peatones": 1609,
+      "n_fallecidos": 29
+    },
+    {
+      "year": 2025,
+      "n_total": 48203,
+      "n_peatones": 1658,
+      "n_fallecidos": 32
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{% from 'partials/icons.html' import icon %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site_subtitle }}. Análisis de la desigualdad peatonal en los 131 barrios de Madrid mediante datos abiertos del Ayuntamiento.{% endblock %}">
+  <meta name="author" content="{{ group_name }}">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name }}">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  {% block head_extra %}{% endblock %}
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Capa «Señalética»: tipografía y estilo de la calle (quitar estas dos líneas devuelve el estilo anterior) -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/senaletica.css') }}?v=3">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="{{ url_for('pages.reportaje') }}" class="navbar-brand">
+      <span class="navbar-brand-text">
+        <span class="navbar-brand-title">{{ site_name }}</span>
+        <span class="navbar-brand-sub">{{ site_subtitle }}</span>
+      </span>
+    </a>
+    <ul class="navbar-menu" id="navbar-menu">
+      <li><a href="{{ url_for('pages.reportaje') }}"
+             class="{{ 'active' if request.endpoint == 'pages.reportaje' else '' }}">
+          {{ icon('book') }}<span>Reportaje</span></a></li>
+      <li><a href="{{ url_for('pages.datos') }}"
+             class="{{ 'active' if request.endpoint == 'pages.datos' else '' }}">
+          {{ icon('database') }}<span>Datos</span></a></li>
+      <li><a href="{{ url_for('pages.mapa') }}"
+             class="{{ 'active' if request.endpoint == 'pages.mapa' else '' }}">
+          {{ icon('map') }}<span>Mapa</span></a></li>
+      <li><a href="{{ url_for('pages.ranking') }}"
+             class="{{ 'active' if request.endpoint == 'pages.ranking' else '' }}">
+          {{ icon('list') }}<span>Ranking</span></a></li>
+      <li><a href="{{ url_for('pages.inmersivo') }}"
+             class="{{ 'active' if request.endpoint == 'pages.inmersivo' else '' }}">
+          {{ icon('box') }}<span>Interactivos</span></a></li>
+      <li><a href="{{ url_for('pages.metodologia') }}"
+             class="{{ 'active' if request.endpoint == 'pages.metodologia' else '' }}">
+          {{ icon('flask') }}<span>Metodología</span></a></li>
+      <li><a href="{{ url_for('pages.api_docs') }}"
+             class="{{ 'active' if request.endpoint == 'pages.api_docs' else '' }}">
+          {{ icon('code') }}<span>API</span></a></li>
+    </ul>
+    <button class="navbar-toggle" aria-label="Abrir menú"
+            onclick="document.getElementById('navbar-menu').classList.toggle('open')">
+      {{ icon('menu') }}
+    </button>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>{{ site_name }}</h4>
+        <p>{{ site_subtitle }}. Análisis de los 131 barrios oficiales de Madrid usando los datos abiertos del Ayuntamiento.</p>
+        <div class="footer-logos">
+          <a href="https://ciberimaginario.es" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/logo-ciberimaginario-blanco.png') }}" alt="Grupo Ciberimaginario" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Datos abiertos</h4>
+        <p>Accidentes de tráfico (2019-2025), Panel de Indicadores de distritos y barrios (2023) y geometrías oficiales del Nomenclátor.</p>
+        <p><a href="https://datos.madrid.es" target="_blank" rel="noopener">datos.madrid.es</a></p>
+      </div>
+      <div>
+        <h4>Colaboración</h4>
+        <p>Proyecto desarrollado en colaboración entre <a href="https://ciberimaginario.es" target="_blank" rel="noopener">Ciberimaginario</a> (URJC) y <a href="https://dataevidence.tech" target="_blank" rel="noopener">Dataevidence.tech</a>.</p>
+        <p>Candidatura a la II Edición de los Premios a la Reutilización de Datos Abiertos del Ayuntamiento de Madrid 2026.</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 · Licencia CC BY 4.0 sobre las fuentes del Ayuntamiento de Madrid · Código del proyecto bajo licencia MIT
+    </div>
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,1044 @@
+{% extends "base.html" %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}{{ site_name }} — Mapa de un atropello: la geografía invisible del peatón en Madrid{% endblock %}
+
+{% block description %}En siete años, 10.891 peatones fueron atropellados en las calles de Madrid, 87 de ellos mortalmente. Un análisis del Grupo Ciberimaginario (URJC) y Dataevidence.tech muestra que los atropellos no se reparten al azar: están condicionados por la renta, el diseño viario y la intensidad del tráfico.{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reportaje.css') }}?v=17">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="progress-bar" id="progress-bar"></div>
+
+<nav class="chapter-nav" aria-label="Navegación del reportaje">
+  <a href="#hero" class="active" data-title="Inicio"></a>
+  <a href="#video" data-title="Vídeo · 3 min"></a>
+  <a href="#contexto" data-title="Por qué importa"></a>
+  <a href="#cap1" data-title="Primer paso"></a>
+  <a href="#cap2" data-title="Segundo paso"></a>
+  <a href="#cap3" data-title="Mirar a los lados"></a>
+  <a href="#cap4" data-title="Cebra"></a>
+  <a href="#cap5" data-title="Semáforo"></a>
+  <a href="#cap6" data-title="Llegar"></a>
+  <a href="#explora" data-title="Explora"></a>
+</nav>
+
+<article class="reportaje">
+
+  <!-- ================== HERO ================== -->
+  <header class="reportaje-hero" id="hero" data-bg-fallback>
+    <div class="reportaje-hero-decor" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Grid sutil de fondo -->
+        <defs>
+          <pattern id="hero-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="1600" height="900" fill="url(#hero-grid)"/>
+        <!-- Silueta de skyline esquemática inferior -->
+        <g fill="rgba(0,0,0,0.45)">
+          <polygon points="0,900 0,720 100,720 120,690 200,690 220,650 280,650 300,700 380,700 400,640 460,640 480,690 560,690 580,720 660,720 680,670 740,670 760,720 820,720 840,690 920,690 940,640 1000,640 1020,700 1100,700 1120,660 1200,660 1220,710 1300,710 1320,690 1400,690 1420,720 1500,720 1520,690 1600,690 1600,900"/>
+        </g>
+        <!-- Pequeños puntos de "atropellos" repartidos -->
+        <g fill="rgba(255,180,170,0.55)">
+          <circle cx="220" cy="450" r="2"/>
+          <circle cx="380" cy="380" r="2"/>
+          <circle cx="540" cy="500" r="2.5"/>
+          <circle cx="680" cy="420" r="2"/>
+          <circle cx="820" cy="480" r="2"/>
+          <circle cx="980" cy="350" r="2.5"/>
+          <circle cx="1140" cy="450" r="2"/>
+          <circle cx="1300" cy="400" r="2"/>
+          <circle cx="320" cy="540" r="2"/>
+          <circle cx="500" cy="380" r="2"/>
+          <circle cx="720" cy="540" r="2"/>
+          <circle cx="900" cy="420" r="2.5"/>
+          <circle cx="1080" cy="500" r="2"/>
+          <circle cx="1240" cy="470" r="2"/>
+          <circle cx="1400" cy="440" r="2.5"/>
+          <circle cx="180" cy="520" r="1.5"/>
+          <circle cx="600" cy="430" r="1.5"/>
+          <circle cx="860" cy="370" r="1.5"/>
+          <circle cx="1180" cy="380" r="1.5"/>
+          <circle cx="1380" cy="500" r="1.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="reportaje-hero-content">
+      <span class="reportaje-eyebrow">Investigación · Datos abiertos · Madrid</span>
+      <h1>
+        Mapa de <em>un atropello</em>
+      </h1>
+      <p class="hero-subtitle">La geografía invisible del peatón en Madrid</p>
+      <p class="deck">
+        En siete años, <strong>{{ '{:,}'.format(summary.metadata.n_peatones).replace(',', '.') }} peatones</strong>
+        fueron atropellados en las calles de la capital. <strong>87</strong>
+        de ellos murieron. Repartidos entre los 131 barrios, dibujan un mapa que tiene poco
+        de aleatorio.
+      </p>
+      <div class="byline">
+        <div class="byline-authors">
+          <span class="byline-prefix">Por</span>
+          <strong>Mario Gertrudix</strong>
+          <span class="byline-dot">·</span>
+          <strong>Manuel Gertrudix</strong>
+        </div>
+        <div class="byline-meta">
+          <span>Dataevidence.tech · Ciberimaginario (URJC)</span>
+          <span class="byline-dot">·</span>
+          <span>Datos del Ayuntamiento de Madrid · 2019-2025</span>
+        </div>
+        <div class="byline-collab">
+          <span class="byline-collab-label">Colaboración:</span>
+          <strong>Noelia Gertrudix</strong>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">Sigue leyendo</div>
+  </header>
+
+  <!-- Si hay imagen local en /static/img/hero.jpg, la usamos como fondo dinámico -->
+  <script>
+    (function() {
+      var heroEl = document.getElementById("hero");
+      if (!heroEl) return;
+      var img = new Image();
+      var src = "{{ url_for('static', filename='img/hero.jpg') }}";
+      img.onload = function() {
+        heroEl.style.setProperty("--hero-image-url", "url('" + src + "')");
+        heroEl.classList.add("with-image");
+      };
+      img.onerror = function() { /* mantener el gradient sin imagen, todo OK */ };
+      img.src = src;
+    })();
+  </script>
+
+  <!-- ================== STATS DE APERTURA ================== -->
+  <section class="opening-stats">
+    <div class="opening-stats-inner">
+      <div class="opening-stat reveal">
+        <div class="num">{{ '{:,}'.format(summary.metadata.n_personas_implicadas).replace(',', '.') }}</div>
+        <div class="label">personas implicadas</div>
+      </div>
+      <div class="opening-stat reveal">
+        <div class="num">{{ '{:,}'.format(summary.metadata.n_peatones).replace(',', '.') }}</div>
+        <div class="label">peatones atropellados</div>
+      </div>
+      <div class="opening-stat reveal">
+        <div class="num">87</div>
+        <div class="label">peatones fallecidos</div>
+      </div>
+      <div class="opening-stat reveal">
+        <div class="num">1.118</div>
+        <div class="label">peatones heridos graves</div>
+      </div>
+      <div class="opening-stat reveal">
+        <div class="num">131</div>
+        <div class="label">barrios analizados</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== VÍDEO DE PRESENTACIÓN ================== -->
+  <section class="video-section" id="video">
+    <div class="chapter-inner">
+      <div class="video-intro reveal">
+        <div class="chapter-num">Vídeo de presentación · 3 min</div>
+        <h2 class="video-title">El reportaje, en tres minutos</h2>
+        <p class="video-deck">
+          Si no tienes tiempo de leer todo el análisis, este resumen audiovisual sintetiza
+          los hallazgos clave: los más de 300.000 registros, el cruce de siete datasets, el papel
+          del tráfico como predictor más potente que la renta y la conexión con las
+          Ciudades 30.
+        </p>
+      </div>
+      <div class="video-wrapper reveal">
+        <iframe src="https://player.vimeo.com/video/1188783546?h=26b9201014&title=0&byline=0&portrait=0"
+                title="Mapa de un atropello — vídeo de presentación"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+      </div>
+      <p class="video-credit reveal">
+        También disponible en
+        <a href="https://vimeo.com/1188783546" target="_blank" rel="noopener">Vimeo</a>
+        bajo licencia Creative Commons Attribution.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== POR QUÉ IMPORTA · MARCO TEÓRICO ================== -->
+  <section class="chapter" id="contexto">
+    <div class="chapter-inner">
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Por qué importa</div>
+        <h1 class="chapter-title">El peatón, <em>la víctima más vulnerable</em></h1>
+        <p class="chapter-deck">
+          Antes de mirar Madrid, conviene saber dónde estamos. Los atropellos son una de las
+          formas más persistentes de mortalidad urbana que la sociedad ha normalizado, y
+          afectan especialmente
+          a quienes menos pueden protegerse: los mayores, los niños y, sobre todo, los
+          que viven en barrios donde el coche manda.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        En España murieron <strong>3.482 peatones</strong> atropellados en la última
+        década, según el balance de la
+        <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/INF_CIERRE_2025_v3_FINAL.pdf" target="_blank" rel="noopener">DGT (2025)</a>.
+        Uno de cada cinco fallecidos en accidente de tráfico es un peatón. La cifra
+        ha descendido respecto a los años noventa, pero en los últimos cinco años se
+        ha estancado; el 70% de los atropellos mortales ocurren en zona urbana, y
+        casi la mitad de las víctimas tiene <em>más de 65 años</em>
+        (<a href="https://www.dgt.es/comunicacion/noticias/20250516-atropellos-en-pasos-de-peatones/" target="_blank" rel="noopener">DGT, 2025</a>).
+        Madrid concentra una parte desproporcionada de ese problema
+        (<a href="https://www.epe.es/es/madrid/20250924/atropellos-espana-mayoria-madrid-lugares-mas-mortales-121881595" target="_blank" rel="noopener">El Periódico, 2025</a>).
+      </p>
+
+      <p class="narrative reveal">
+        La <strong>Memoria de Siniestralidad Vial 2024</strong>
+        (<a href="https://www.madrid.es/UnidadesDescentralizadas/Seguridad/SeguridadVial/ficheros/Memoria%20de%20siniestralidad%20vial%20de%20la%20ciudad%20de%20Madrid%202024.pdf" target="_blank" rel="noopener">Ayuntamiento de Madrid, 2025</a>)
+        registra en la capital cifras todavía altas: 12.891 personas heridas en siniestros
+        con víctimas, 31 fallecidos, y entre ellos un perfil claro: el peatón es la categoría
+        con mayor letalidad relativa. Un siniestro con peatón implicado tiene
+        <em>una probabilidad de muerte cinco veces mayor</em> que uno donde solo intervienen
+        vehículos. La razón física es conocida: <strong>el peatón no tiene barrera de
+        protección</strong>; cuando un coche lo impacta, el cuerpo absorbe íntegramente
+        la energía cinética del vehículo
+        (<a href="https://www.cesvimap.com/media/2025/07/Investigacion-de-accidentes-de-trafico-en-atropellos.pdf" target="_blank" rel="noopener">CESVIMAP, 2025</a>;
+        <a href="https://e-archivo.uc3m.es/rest/api/core/bitstreams/ea4af1ca-4f69-491a-87f7-1acd09eb4fb6/content" target="_blank" rel="noopener">Gálvez, 2011</a>).
+      </p>
+
+      <p class="narrative reveal">
+        La literatura científica converge en una conclusión: <strong>la letalidad del
+        atropello no depende solo del azar ni del comportamiento individual</strong>.
+        Una tesis doctoral de la Universidad de Granada
+        (<a href="https://hdl.handle.net/10481/65382" target="_blank" rel="noopener">Valenzuela, 2020</a>)
+        que analiza más de 200.000 atropellos identifica como factores determinantes la
+        edad del peatón, la velocidad de circulación, la iluminación, el tipo de vía y la
+        presencia o ausencia de elementos de protección urbana. Un informe del
+        <a href="https://www.race.es/wp-content/uploads/2015/10/Informe%20RACE-GOODYEAR-Atropellos-en-zona-urbana-2015.pdf" target="_blank" rel="noopener">RACE-Goodyear (2015)</a>
+        sobre atropellos urbanos concluye lo mismo: la velocidad y el ancho de calzada
+        son predictores tan fuertes como la edad de la víctima. La OMS estima que
+        <strong>una reducción del 5% en la velocidad media puede reducir un 30% los
+        siniestros mortales</strong> (<a href="https://www.who.int/westernpacific/news/item/05-05-2017-slow-down-to-save-lives" target="_blank" rel="noopener">OMS, 2017</a>). Y el impacto no acaba con la víctima. Las consecuencias
+        psicológicas, físicas y socioeconómicas perduran años en quienes sobreviven
+        (<a href="https://www.infocop.es/consecuencias-psicologicas-fisicas-y-socioeconomicas-de-los-accidentes-de-trafico-2/" target="_blank" rel="noopener">Infocop, 2024</a>;
+        <a href="https://www.lineadirectaaseguradora.com/sala-de-prensa/-/casi-3.500-peatones-murieron-atropellados-en-espa-c3-b1a-en-la-c3-baltima-d-c3-a9cada-1-de-cada-5-fallecidos-en-accidente-de-tr-c3-a1fico." target="_blank" rel="noopener">Línea Directa, 2024</a>).
+      </p>
+
+      <p class="narrative reveal">
+        La relación entre velocidad y letalidad es muy fuerte, aunque las cifras concretas
+        dependen del estudio. Las que más se difunden, recogidas por la DGT en su informe
+        <em>Ciudades 30</em>
+        (<a href="https://www.dgt.es/export/sites/web-DGT/.galleries/Images/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/recomendaciones-en-entornos-interurbanos/Ciudades30_.pdf" target="_blank" rel="noopener">DGT, 2021</a>),
+        sitúan la probabilidad de muerte de un peatón atropellado a 50 km/h en el
+        80-90% y a 30 km/h en el 10%. Proceden de estudios de hace décadas que
+        sobrerrepresentaban los accidentes más graves. Con datos más recientes, el estudio
+        de referencia (<a href="https://nacto.org/wp-content/uploads/pedestrian_fatality_risk_function_car_impact_speed_rosen.pdf" target="_blank" rel="noopener">Rosén y Sander, 2009</a>, 490 atropellos reales de adultos en Alemania) estima el
+        riesgo <strong>en torno al 8% a 50 km/h</strong> y <strong>algo por encima del 1% a
+        30 km/h</strong>: cifras menos dramáticas, pero con la misma conclusión, porque
+        <strong>a 50 km/h el riesgo de morir es más de cinco veces mayor que a 30</strong>.
+        Esa diferencia es la base científica de la
+        reforma del <strong>Reglamento General de Circulación</strong> (Real Decreto
+        970/2020) que en mayo de 2021 estableció el límite de
+        <strong>30 km/h en vías urbanas de un único carril por sentido</strong> (la
+        mayoría de las calles españolas). La instalación de reductores físicos —
+        badenes, lomos, bandas sonoras — está a su vez regulada por la
+        <strong>Orden FOM/3053/2008</strong>
+        (<a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2008-17255" target="_blank" rel="noopener">BOE, 2008</a>),
+        que fija sus condiciones de homologación, distancia y señalización.
+      </p>
+
+      <p class="narrative reveal">
+        Por eso este reportaje toma una unidad de análisis poco habitual: <strong>el barrio</strong>.
+        No el distrito (demasiado grueso) ni el siniestro individual (demasiado fino para
+        identificar patrones). Los 131 barrios oficiales del Ayuntamiento son la escala
+        donde el diseño viario, la renta y la actividad peatonal cotidiana se solapan
+        sobre el mismo territorio. Y donde, si hay desigualdad, debería ser visible.
+      </p>
+
+      <blockquote class="reveal">
+        Los atropellos no son hechos sueltos: son la expresión, sobre el cuerpo del peatón,
+        de cómo se ha diseñado la ciudad. Si el diseño es desigual, los atropellos también
+        lo serán.
+        <cite>El punto de partida de esta investigación</cite>
+      </blockquote>
+
+      <p class="narrative reveal">
+        En las páginas que siguen exploramos esa hipótesis con las herramientas que el
+        Portal de Datos Abiertos del Ayuntamiento de Madrid pone a disposición de cualquiera:
+        más de tres millones de registros de tráfico, las geometrías de los 131 barrios,
+        un panel de cien indicadores socioeconómicos y siete años de partes de la Policía
+        Municipal. Todo lo que viene a continuación procede de esos datos.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== CAP 1: LA INTUICIÓN ================== -->
+  <section class="chapter" id="cap1">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap1.jpg" data-grad="grad-1">
+        <div class="chapter-art-caption">
+          La intuición primera: la pobreza atropella. ¿Es así?
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Primer paso</div>
+        <h1 class="chapter-title">La intuición: <em>el dinero importa</em></h1>
+        <p class="chapter-deck">
+          El sentido común dice que los barrios pobres son más peligrosos.
+          Que donde hay menos dinero, hay más siniestros. Empezamos comprobándolo.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        El portal de datos abiertos del Ayuntamiento publica, por persona implicada, cada
+        accidente de tráfico atendido por la Policía Municipal entre 2019 y 2025: tipo
+        de vehículo, edad, sexo, condición (peatón o conductor), fecha, hora, gravedad
+        de la lesión y coordenadas exactas del lugar. Más de 312.000 registros. La
+        primera operación, casi mecánica, es asignar cada uno de ellos al barrio donde
+        ocurrió, contar los peatones y dividir entre el total de implicados. La intuición
+        de partida era la siguiente: en los barrios populares, esa cifra debería ser mayor.
+      </p>
+
+      <p class="narrative reveal">
+        La intuición tenía razón a medias. La correlación entre la renta neta media de
+        los hogares y el porcentaje de peatones implicados es <span class="datapoint">r = −0,435</span>
+        (<span class="datapoint">R² = 0,189</span>), con una significación estadística de
+        <span class="datapoint">p &lt; 0,001</span>. En términos de regresión lineal, la renta del
+        barrio explica por sí sola <strong>el 18,9% de la varianza</strong> en la sobre-implicación
+        peatonal. El sentido común no se equivocaba; hay una relación. Pero todavía no sabemos
+        si es la única.
+      </p>
+
+      <figure class="figure figure-fullwidth reveal">
+        <div class="figure-content">
+          <h3>Renta del hogar × proporción de peatones implicados (131 barrios)</h3>
+          <div class="plot-container" id="scatter-renta-peatones"></div>
+        </div>
+        <figcaption class="figure-caption">
+          Cada punto es un barrio. La línea muestra la tendencia. Los puntos destacados son
+          casos significativos. Fuente: Ayuntamiento de Madrid.
+        </figcaption>
+      </figure>
+
+      <p class="narrative reveal">
+        El extremo es <strong>Sol</strong>: en el corazón de Madrid, el
+        <span class="datapoint">7,56%</span> de quienes se ven envueltos en un accidente son
+        peatones. Es la cifra más alta de la ciudad. En el extremo opuesto, en
+        <strong>Fuentelarreina</strong> (Fuencarral), apenas el <span class="datapoint">1,10%</span>.
+        Una diferencia de <span class="datapoint">6,85 veces</span> entre los dos extremos.
+      </p>
+
+      <blockquote class="reveal">
+        Donde menos se gana, más peatones víctimas del tráfico. Pero ¿es realmente la pobreza
+        lo que atropella?
+        <cite>La duda con la que arrancamos</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================== CAP 2: LA PARADOJA ================== -->
+  <section class="chapter alt" id="cap2">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap2.jpg" data-grad="grad-4">
+        <div class="chapter-art-caption">
+          Una avenida amplia. Pocos peatones. Pero cuando ocurre, ocurre fuerte.
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Segundo paso</div>
+        <h1 class="chapter-title">La paradoja: <em>la severidad sube con la renta</em></h1>
+        <p class="chapter-deck">
+          Cambiamos el indicador. En lugar de contar peatones, contamos consecuencias:
+          ¿cuántos accidentes acaban en muerto o herido grave?
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        La <em>severidad</em> de los accidentes (medida como heridos graves más fallecidos
+        sobre el total de siniestros) traza un mapa muy diferente del que vimos en el primer
+        capítulo. Y a primera vista, contradice la intuición.
+      </p>
+
+      <figure class="figure figure-fullwidth reveal">
+        <div class="figure-content">
+          <h3>Renta por persona × severidad por mil siniestros</h3>
+          <div class="plot-container" id="scatter-renta-severidad"></div>
+        </div>
+        <figcaption class="figure-caption">
+          Severidad = (graves + fallecidos) / total de personas implicadas × 1000.
+        </figcaption>
+      </figure>
+
+      <p class="narrative reveal">
+        La correlación, en este caso, es <strong>positiva</strong>:
+        <span class="datapoint">r = +0,347</span> (<span class="datapoint">R² = 0,120</span>),
+        también con <span class="datapoint">p &lt; 0,001</span>. La renta media disponible
+        explica por sí sola <strong>el 12,0% de la varianza</strong> en la severidad de los
+        siniestros. Donde más se gana, los pocos accidentes que ocurren tienen, en promedio,
+        peores consecuencias.
+      </p>
+
+      <p class="narrative reveal">
+        Los barrios con mayor severidad son <strong>Almagro</strong> (Chamberí),
+        <strong>Recoletos</strong> y <strong>Castellana</strong> (Salamanca), <strong>Atalaya</strong>
+        (Ciudad Lineal). Distritos acomodados todos. Mientras barrios como <strong>San Diego</strong> o
+        <strong>Embajadores</strong>, con muchos peatones implicados, tienen severidades más
+        moderadas.
+      </p>
+
+      <blockquote class="reveal">
+        Donde menos renta hay, más peatones se atropellan. Donde más renta hay, los accidentes
+        son más letales. Dos desigualdades con signos opuestos. Pero, ¿son realmente desigualdades
+        de renta?
+        <cite>La intuición se complica</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================== CAP 3: EL GIRO (DARK) ================== -->
+  <section class="chapter dark" id="cap3">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap3.jpg" data-grad="grad-3">
+        <div class="chapter-art-caption">
+          Estaciones de medida hora a hora. La ciudad como organismo.
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Mirar a los lados</div>
+        <h1 class="chapter-title">El giro: <em>añadimos los datos del tráfico</em></h1>
+        <p class="chapter-deck">
+          Hasta aquí, las dos correlaciones con la renta eran toda nuestra historia.
+          Pero el portal de datos abiertos del Ayuntamiento ofrece algo más:
+          cómo se mueven los coches por cada calle.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        El Ayuntamiento publica las medidas de <strong>5.070 estaciones de tráfico</strong>
+        distribuidas por toda la ciudad. Cada una de ellas registra, hora a hora,
+        cuántos vehículos pasan, a qué velocidad lo hacen y qué porcentaje del tiempo
+        permanecen saturadas. Junto a esa información se publica también el ancho real de
+        cada tramo viario (Sistema de Información Geográfica Municipal) y el número de
+        carriles de cada calle. Tres dimensiones del diseño urbano que hasta ahora no
+        habían entrado en el análisis.
+      </p>
+
+      <p class="narrative reveal">
+        Al incorporar estas variables al modelo estadístico, el cuadro cambia radicalmente.
+        La capacidad del modelo para explicar <strong>qué proporción de los implicados en
+        los accidentes de cada barrio son peatones</strong>, medida por el R² ajustado (que
+        penaliza el número de predictores), pasa del <span class="datapoint">26,8%</span> al
+        <span class="datapoint">51,2%</span>. Casi se duplica. El tráfico explica muy bien
+        dónde aparecen los peatones en los accidentes; como veremos más adelante, no explica
+        cuán graves son esos accidentes.
+      </p>
+
+      <p class="narrative reveal">
+        Y lo más importante: <strong>las tres correlaciones más fuertes con la siniestralidad
+        peatonal ya no son socioeconómicas.</strong> Son de tráfico.
+      </p>
+
+      <figure class="figure figure-fullwidth reveal">
+        <div class="figure-content">
+          <h3>Intensidad media de tráfico × % peatones implicados</h3>
+          <div class="plot-container" id="scatter-intensidad-peatones"></div>
+        </div>
+        <figcaption class="figure-caption" style="background: #1a1a1a; color: #aaa; border-color: #444;">
+          Una de las tres correlaciones más fuertes del estudio (r = −0,554); la mayor es la de la intensidad en hora punta (r = −0,591). A más intensidad de tráfico, menor proporción de peatones implicados.
+        </figcaption>
+      </figure>
+
+      <p class="narrative reveal">
+        La correlación entre la <strong>intensidad de tráfico en hora punta</strong> y el
+        porcentaje de peatones implicados es <span class="datapoint">r = −0,591</span>
+        (<span class="datapoint">R² = 0,349</span>): por sí sola explica el
+        <strong>34,9% de la varianza</strong>. La de la <strong>velocidad media a la que
+        circulan los coches</strong>, <span class="datapoint">r = −0,576</span>
+        (<span class="datapoint">R² = 0,332</span>). La de la <strong>intensidad media
+        diaria</strong>, <span class="datapoint">r = −0,554</span>
+        (<span class="datapoint">R² = 0,307</span>).
+      </p>
+
+      <p class="narrative reveal">
+        Las tres son más fuertes que la correlación con la renta
+        (<span class="datapoint">r = −0,435</span>, <span class="datapoint">R² = 0,189</span>).
+        Y todas dicen lo mismo: <strong>donde el coche manda, el peatón desaparece</strong>.
+        No porque haya menos accidentes, sino porque hay menos peatones expuestos para
+        sufrirlos.
+      </p>
+
+      <blockquote class="reveal">
+        Cuando controlamos el modelo por intensidad de tráfico, la renta de los hogares deja
+        de ser, por sí sola, predictora del riesgo peatonal. Lo que parecía pobreza era,
+        en realidad, otra cosa.
+        <cite>Lo que vemos al mirar a los lados</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================== CAP 4: LA VELOCIDAD ================== -->
+  <section class="chapter" id="cap4">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap4.jpg" data-grad="grad-2">
+        <div class="chapter-art-caption">
+          La cebra como frontera. La forma de la calle decide quién camina.
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Cebra</div>
+        <h1 class="chapter-title">La velocidad <em>diseña la ciudad</em></h1>
+        <p class="chapter-deck">
+          Dos calles, dos formas de tráfico, dos paisajes peatonales. La diferencia entre
+          una y otra explica más que la diferencia de renta.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        <strong>Atocha</strong> y <strong>Acacias</strong> son barrios vecinos. Comparten distrito
+        (Arganzuela) y tienen una renta parecida (21.254 y 24.444 euros por persona). Pero las
+        estaciones de tráfico cuentan dos historias muy distintas. Por Atocha pasan la M-30 y
+        grandes ejes de salida hacia el sur: la intensidad media es de
+        <span class="datapoint">749 vehículos por hora</span>, y las dos estaciones del barrio que
+        miden velocidad, ambas en la M-30, registran <span class="datapoint">73 km/h</span> de
+        media. Sus calles tienen <span class="datapoint">2,7 carriles</span> de media por
+        calzada. El peatón se mueve por aceras laterales, separadas, protegidas. Su proporción
+        sobre el total de implicados en accidentes es baja:
+        <span class="datapoint">2,19%</span>.
+      </p>
+
+      <p class="narrative reveal">
+        En <strong>Acacias</strong>, a pocos cientos de metros, la lógica viaria es opuesta.
+        Velocidad media: <span class="datapoint">36 km/h</span> (en las ocho estaciones del barrio
+        que la miden). Intensidad: <span class="datapoint">362 vehículos por hora</span>. Solo
+        <span class="datapoint">1,8 carriles</span> de media. La trama urbana es de barrio:
+        comercio de cercanía, actividad peatonal constante, paseos amplios pero domesticados.
+        El coche y el peatón comparten el espacio. Y eso se refleja en la siniestralidad: el
+        peatón es <span class="datapoint">5,20%</span> de los implicados (más del doble que en
+        Atocha) y la severidad media de los accidentes en Acacias es también más alta:
+        <span class="datapoint">15‰</span> frente a <span class="datapoint">10‰</span>.
+      </p>
+
+      <div class="compare-slider reveal" id="compare-atocha-acacias">
+        <div class="compare-map" id="compare-map-right">
+          <div class="compare-map-info">
+            <div class="compare-slide-name">Acacias</div>
+            <div class="compare-slide-distrito">Distrito Arganzuela</div>
+            <div class="compare-slide-stats">
+              <div class="stat-item"><span>Velocidad</span><strong>36,3 km/h</strong></div>
+              <div class="stat-item"><span>Intensidad</span><strong>362 veh/15min</strong></div>
+              <div class="stat-item"><span>Carriles</span><strong>1,82</strong></div>
+              <div class="stat-item"><span>% peatones</span><strong>5,20%</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-map" id="compare-map-left">
+          <div class="compare-map-info">
+            <div class="compare-slide-name">Atocha</div>
+            <div class="compare-slide-distrito">Distrito Arganzuela</div>
+            <div class="compare-slide-stats">
+              <div class="stat-item"><span>Velocidad</span><strong>73,1 km/h</strong></div>
+              <div class="stat-item"><span>Intensidad</span><strong>749 veh/15min</strong></div>
+              <div class="stat-item"><span>Carriles</span><strong>2,71</strong></div>
+              <div class="stat-item"><span>% peatones</span><strong>2,19%</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-handle"></div>
+        <input type="range" min="0" max="100" value="50" class="compare-input" id="compare-input"
+               aria-label="Comparar Atocha y Acacias">
+      </div>
+      <p class="compare-instructions">
+        Arrastra el deslizador para comparar la trama urbana de Atocha (izquierda) y Acacias (derecha).
+      </p>
+
+      <p class="narrative reveal">
+        Las dos calles son distintas porque sirven a propósitos urbanos distintos.
+        Atocha es un eje de circulación; Acacias es un barrio. Esa diferencia de
+        forma (no de dinero) es la que mejor explica la geografía del peatón atropellado.
+      </p>
+
+      <figure class="figure figure-fullwidth reveal">
+        <div class="figure-content">
+          <h3>Velocidad de circulación × severidad del accidente</h3>
+          <div class="plot-container" id="scatter-velocidad-severidad"></div>
+        </div>
+        <figcaption class="figure-caption">
+          Solo se incluyen los 49 barrios donde las estaciones miden velocidad
+          (principalmente vías rápidas y M-30).
+        </figcaption>
+      </figure>
+
+      <p class="narrative reveal">
+        Aquí, la correlación entre velocidad y severidad <strong>no es significativa</strong>:
+        <span class="datapoint">r = +0,13</span>, <span class="datapoint">p = 0,36</span>. La velocidad explica
+        cuántos peatones hay en los accidentes, pero <em>no</em> cuán graves son cuando ocurren.
+        Para eso, el factor sigue siendo otro.
+      </p>
+
+      <!-- BLOQUE COMPARATIVA MANUEL BECERRA -->
+      <div class="manuel-becerra-block reveal">
+        <h3>Un mismo distrito, cuatro mundos: la zona de Manuel Becerra</h3>
+
+        <p class="narrative">
+          Si Atocha y Acacias son la metáfora extrema (un canal de coches frente a una
+          malla peatonal), conviene mirar también un caso intermedio. La <strong>Plaza
+          de Manuel Becerra</strong> está rodeada de cuatro barrios del distrito de
+          Salamanca con <em>rentas casi idénticas</em> (entre 24.000 y 29.000 €/persona).
+          Comportamientos peatonales, en cambio, radicalmente distintos. El paseante no
+          necesita cruzar la ciudad para encontrar la desigualdad. Basta con girar una
+          esquina.
+        </p>
+
+        <div class="mb-grid-4 reveal">
+          <div class="mb-map-cell" data-cod="45" data-name="Lista">
+            <div class="mb-map" id="mb-map-lista"></div>
+            <div class="mb-map-label">
+              <div class="mb-name">Lista</div>
+              <div class="mb-meta">cod. 45 · cara peatonal</div>
+            </div>
+          </div>
+          <div class="mb-map-cell" data-cod="42" data-name="Goya">
+            <div class="mb-map" id="mb-map-goya"></div>
+            <div class="mb-map-label">
+              <div class="mb-name">Goya</div>
+              <div class="mb-meta">cod. 42 · cara peatonal</div>
+            </div>
+          </div>
+          <div class="mb-map-cell" data-cod="44" data-name="Guindalera">
+            <div class="mb-map" id="mb-map-guindalera"></div>
+            <div class="mb-map-label">
+              <div class="mb-name">Guindalera</div>
+              <div class="mb-meta">cod. 44 · cara viaria</div>
+            </div>
+          </div>
+          <div class="mb-map-cell" data-cod="43" data-name="Fuente del Berro">
+            <div class="mb-map" id="mb-map-fuente-berro"></div>
+            <div class="mb-map-label">
+              <div class="mb-name">Fuente del Berro</div>
+              <div class="mb-meta">cod. 43 · cara viaria</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-table-wrap reveal">
+          <table class="mb-heatmap">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Lista</th>
+                <th>Goya</th>
+                <th>Guindalera</th>
+                <th>Fuente del Berro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Renta / persona</th>
+                <td data-pos="3">28.960 €</td>
+                <td data-pos="2">28.823 €</td>
+                <td data-pos="1">25.573 €</td>
+                <td data-pos="0">23.926 €</td>
+              </tr>
+              <tr>
+                <th>Velocidad media</th>
+                <td class="cell-na">no medida</td>
+                <td class="cell-na">no medida</td>
+                <td data-pos="2">65,3 km/h</td>
+                <td data-pos="3">67,6 km/h</td>
+              </tr>
+              <tr>
+                <th>Intensidad (veh/15 min)</th>
+                <td data-pos="0">268</td>
+                <td data-pos="1">360</td>
+                <td data-pos="2">519</td>
+                <td data-pos="3">747</td>
+              </tr>
+              <tr>
+                <th>Ancho de calzada</th>
+                <td data-pos="3">14,2 m</td>
+                <td data-pos="2">12,1 m</td>
+                <td data-pos="1">11,4 m</td>
+                <td data-pos="0">9,4 m</td>
+              </tr>
+              <tr>
+                <th>Carriles ponderados</th>
+                <td data-pos="2">2,06</td>
+                <td data-pos="3">2,29</td>
+                <td data-pos="0">1,96</td>
+                <td data-pos="1">2,02</td>
+              </tr>
+              <tr>
+                <th>% peatones implicados</th>
+                <td data-peatones="3">4,18%</td>
+                <td data-peatones="3">4,43%</td>
+                <td data-peatones="1">2,41%</td>
+                <td data-peatones="0">1,76%</td>
+              </tr>
+              <tr>
+                <th>Severidad ‰ siniestros</th>
+                <td data-severidad="3">19,8</td>
+                <td data-severidad="2">15,3</td>
+                <td data-severidad="0">11,3</td>
+                <td data-severidad="1">14,5</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mb-table-note">
+            Las celdas se colorean por intensidad relativa dentro de cada fila. En las
+            últimas dos (% peatones y severidad), los tonos rojos marcan los valores
+            más preocupantes.
+          </p>
+        </div>
+
+        <p class="narrative reveal">
+          Cuatro barrios contiguos, una sola ronda peatonal de quince minutos entre los
+          extremos. Lista y Goya son la <strong>cara peatonal</strong>: rentas altas, calles
+          relativamente anchas, mucha actividad de paseo y comercio; por eso peatones
+          desproporcionadamente implicados en sus accidentes (4,2% y 4,4%). En Lista,
+          además, la severidad es la <strong>más alta de la zona</strong>
+          (<span class="datapoint">19,8‰</span>); cuando hay accidente, las consecuencias
+          son notablemente peores.
+        </p>
+
+        <p class="narrative reveal">
+          Fuente del Berro y Guindalera son la <strong>cara viaria</strong>. Las atraviesan
+          ejes de circulación importantes (la Avenida de Doctor Esquerdo y la M-30 cercana),
+          con velocidades medidas en torno a los 65-67 km/h, intensidades de tráfico hasta
+          tres veces superiores y proporciones de peatones implicados muy bajas (1,8% y
+          2,4%). El peatón apenas existe en sus accidentes; el coche manda y los siniestros
+          ocurren sobre todo entre vehículos.
+        </p>
+
+        <p class="narrative reveal">
+          La conclusión del capítulo se ratifica en miniatura. La diferencia que importa
+          entre estos cuatro barrios contiguos no es la renta (separados por apenas
+          5.000 € entre el extremo y el extremo opuesto), sino la <strong>forma de la
+          calle</strong>. Y deja una pregunta abierta para el capítulo siguiente: ¿por qué
+          Lista, con intensidad de tráfico baja, tiene la severidad más alta del distrito?
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== CAP 5: LO QUE PERSISTE ================== -->
+  <section class="chapter alt" id="cap5">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap5.jpg" data-grad="grad-5">
+        <div class="chapter-art-caption">
+          Lo que los datos no terminan de explicar. El semáforo en rojo de la investigación.
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Semáforo</div>
+        <h1 class="chapter-title">Lo que persiste: <em>la severidad sigue siendo desigualdad de renta</em></h1>
+        <p class="chapter-deck">
+          La relación entre la renta del barrio y cuán graves son sus accidentes
+          se mantiene incluso después de controlar por todas las variables de tráfico.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        El modelo estadístico que predice la severidad de los siniestros no mejora al
+        añadir las variables de tráfico: su <strong>R² ajustado se queda en torno al
+        11%</strong>. Eso significa que las variables que tenemos
+        (renta, paro, vulnerabilidad, tráfico) explican una parte pequeña de por qué unos
+        accidentes acaban en muerto y otros en parte leve.
+      </p>
+
+      <p class="narrative reveal">
+        En el modelo multivariado, <strong>ningún predictor individual alcanza significación
+        estadística</strong> al nivel del 5% una vez controlamos por el resto. Esto no
+        significa que las variables no estén relacionadas con la severidad: significa que la
+        información se reparte entre ellas. A nivel bivariado, la <strong>renta media por
+        persona</strong> sí mantiene su correlación significativa
+        (<span class="datapoint">r = +0,347</span>, <span class="datapoint">R² = 0,120</span>,
+        p &lt; 0,001).
+      </p>
+
+      <p class="narrative reveal">
+        Los registros policiales sí permiten una verificación parcial sobre la edad de las
+        víctimas. De los <strong>87 peatones fallecidos</strong> en accidentes en Madrid
+        entre 2019 y 2025, <strong>43 tenían 65 años o más (49,4%) y 35 superaban los
+        74 (40,2%)</strong>. Entre los heridos graves, los mayores de 74 años son también
+        el grupo más numeroso (245 sobre 1.118, el 22%). Es decir: en las víctimas
+        peatonales de mayor gravedad, los ancianos están sistemáticamente sobrerrepresentados,
+        en línea con lo que la DGT y la
+        <a href="https://hdl.handle.net/10481/65382" target="_blank" rel="noopener">tesis
+        de Valenzuela (2020)</a> describen para el conjunto de España.
+      </p>
+
+      <p class="narrative reveal">
+        Lo que estos datos <em>no</em> permiten cerrar es la mecánica concreta del
+        choque: tipo de vehículo (¿más SUV en barrios acomodados?), velocidad de impacto
+        (las estaciones miden velocidad media de tráfico, no del vehículo en el momento
+        del atropello), iluminación o presencia de pasos elevados. La física del
+        impacto es clara: la probabilidad de muerte de un peatón crece muy deprisa con la
+        velocidad del choque (pasar de 30 a 50 km/h la multiplica por más de cinco, según
+        <a href="https://nacto.org/wp-content/uploads/pedestrian_fatality_risk_function_car_impact_speed_rosen.pdf" target="_blank" rel="noopener">Rosén y Sander, 2009</a>). Pero la velocidad media que registran las estaciones no es la del choque,
+        y en nuestros datos no aparece relación entre la velocidad de un barrio y la
+        gravedad de sus accidentes. Los datos abiertos del Ayuntamiento se acercan a esa
+        respuesta sin tocarla del todo.
+      </p>
+
+      <blockquote class="reveal">
+        Los datos que tenemos explican bien dónde están los peatones implicados.
+        No explican aún por qué algunos accidentes matan y otros no.
+        <cite>Lo que el semáforo en rojo nos obliga a admitir</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================== CAP 6: ¿Y AHORA QUÉ? ================== -->
+  <section class="chapter" id="cap6">
+    <div class="chapter-inner">
+      <div class="chapter-art reveal" data-img="cap6.jpg" data-grad="grad-6">
+        <div class="chapter-art-caption">
+          Llegar. Una ciudad caminable se diseña, no se hereda.
+        </div>
+      </div>
+
+      <header class="chapter-header reveal">
+        <div class="chapter-num">Llegar</div>
+        <h1 class="chapter-title">Lecciones <em>para una ciudad caminable</em></h1>
+        <p class="chapter-deck">
+          Lo que estos datos sí permiten afirmar, y lo que dejan abierto.
+        </p>
+      </header>
+
+      <p class="narrative reveal">
+        El análisis sugiere algo concreto: <strong>la pacificación del tráfico, la reducción
+        de su intensidad y el rediseño viario hacia calles más estrechas y de un solo
+        carril</strong> son las herramientas con mayor capacidad de impacto sobre la
+        vulnerabilidad peatonal. La renta no es la palanca a tocar; lo es la forma de la
+        ciudad.
+      </p>
+
+      <p class="narrative reveal">
+        El análisis no permite afirmar que reducir la velocidad media de los coches en los
+        ejes acomodados reduzca la severidad de los accidentes. Esa es una pregunta abierta;
+        responderla requeriría datos sobre tipo de vehículo, edad de las víctimas y mecánica
+        de cada choque.
+      </p>
+
+      <p class="narrative reveal">
+        Sí permite afirmar que la <strong>siniestralidad peatonal en Madrid no es aleatoria</strong>.
+        Tiene una geografía. Y una buena parte de esa geografía está dibujada por decisiones
+        urbanísticas que se pueden revisar.
+      </p>
+
+      <p class="narrative reveal">
+        Este estudio se inscribe, sin haberlo buscado, en un debate más amplio sobre las
+        llamadas <strong>Ciudades 30</strong>: la pregunta de si reducir la velocidad
+        máxima en vías urbanas reduce significativamente los atropellos. Nuestros datos no
+        responden esa pregunta de forma directa — no hemos comparado un antes y un después
+        de la reforma de 2021 — pero sí aportan evidencia convergente:
+        <strong>la velocidad de circulación y la intensidad del tráfico son los predictores
+        más potentes de la vulnerabilidad peatonal en los 131 barrios de Madrid</strong>,
+        por encima incluso de la renta. Los datos abiertos del Ayuntamiento confirman lo
+        que la
+        <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/Images/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/recomendaciones-en-entornos-interurbanos/Ciudades30_.pdf" target="_blank" rel="noopener">DGT
+        ya tenía en mente al promover el modelo Ciudades 30</a>: la forma de pacificar el
+        tráfico no es un detalle secundario, es la palanca principal.
+      </p>
+
+      <p class="narrative reveal">
+        Tres familias de medidas se apoyan en los datos analizados y en la literatura sobre seguridad vial:
+      </p>
+      <ul class="reveal" style="margin-left: 24px; margin-bottom: 18px;">
+        <li><strong>Pacificación del tráfico</strong> en barrios donde la coexistencia
+          peatón-vehículo es más densa: priorizar reductores físicos
+          (Orden FOM/3053/2008), pasos elevados y plataformas únicas en las calles
+          identificadas en el ranking como de mayor % peatones implicados.</li>
+        <li><strong>Reducción del límite efectivo</strong> a 30 km/h en las grandes
+          vías de los barrios acomodados donde los accidentes son menos frecuentes pero
+          más graves (Castellana, Recoletos o Almagro). Esta medida no se deduce de nuestros
+          datos, que no encuentran relación entre la velocidad media y la gravedad, sino de
+          la física del impacto y de la experiencia de las Ciudades 30.</li>
+        <li><strong>Rediseño viario</strong> en intersecciones con alta incidencia:
+          isletas de refugio, semáforos peatonales con tiempos suficientes y mejora
+          de la visibilidad. La Memoria de Siniestralidad Vial 2024 identifica
+          intersecciones concretas; los datos de este reportaje permiten priorizarlas
+          por barrio.</li>
+      </ul>
+
+      <blockquote class="reveal">
+        Madrid no atropella a sus peatones por azar. Los atropella allí donde el espacio
+        público se ha diseñado para el coche, y donde la renta moldea, además, qué cuerpos
+        son los que caen.
+        <cite>Y por fin, llegamos</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ================== CTA EXPLORAR ================== -->
+  <section class="cta-explorar" id="explora">
+    <div class="container">
+      <h2>Explora los 131 barrios <em>uno a uno</em></h2>
+      <p class="lead">
+        Todos los datos del análisis están abiertos. Puedes consultarlos en mapa,
+        en ranking, en ficha individual o vía API.
+      </p>
+      <div class="cta-grid">
+        <a href="{{ url_for('pages.mapa') }}" class="cta-card">
+          {{ icon('map') }}
+          <h3>Mapa interactivo</h3>
+          <p>Los 131 barrios sobre mapa coroplético con cuatro indicadores alternables.</p>
+        </a>
+        <a href="{{ url_for('pages.ranking') }}" class="cta-card">
+          {{ icon('list') }}
+          <h3>Ranking</h3>
+          <p>Tabla ordenable por cualquier variable y gráficos de dispersión.</p>
+        </a>
+        <a href="{{ url_for('pages.datos') }}" class="cta-card">
+          {{ icon('database') }}
+          <h3>Datos completos</h3>
+          <p>Cifras, hallazgos y rankings en formato dashboard navegable.</p>
+        </a>
+        <a href="{{ url_for('pages.metodologia') }}" class="cta-card">
+          {{ icon('flask') }}
+          <h3>Metodología</h3>
+          <p>Cómo se ha hecho el estudio, fuentes y técnicas estadísticas.</p>
+        </a>
+        <a href="{{ url_for('pages.api_docs') }}" class="cta-card">
+          {{ icon('code') }}
+          <h3>API REST</h3>
+          <p>Reutiliza los datos en tu propio análisis. CC BY 4.0.</p>
+        </a>
+        <a href="{{ url_for('pages.inmersivo') }}" class="cta-card">
+          {{ icon('box') }}
+          <h3>Inmersivos</h3>
+          <p>Visualización 3D con Flow Immersive y recorrido en realidad virtual.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== REPORT FOOTER ================== -->
+
+  <!-- ================== PARA PROFUNDIZAR ================== -->
+  <section class="profundizar" id="profundizar">
+    <div class="profundizar-inner">
+      <div class="profundizar-head">
+        <h2>Para profundizar</h2>
+        <span>Otros reportajes y estudios</span>
+      </div>
+      <div class="profundizar-grid">
+        <div class="profundizar-col">
+          <span class="profundizar-etiqueta">Reportajes similares</span>
+          <a class="profundizar-item" href="https://www.washingtonpost.com/business/interactive/2025/pedestrian-deaths-surge-road-safety/" target="_blank" rel="noopener">
+            <span class="profundizar-medio">The Washington Post · 2025</span>
+            <span class="profundizar-titulo">The deadliest roads in America</span>
+            <span class="profundizar-desc">Los tramos de calle donde se concentran las muertes de peatones en cientos de ciudades de Estados Unidos.</span>
+          </a>
+          <a class="profundizar-item" href="https://www.nytimes.com/interactive/2023/12/11/upshot/nighttime-deaths.html" target="_blank" rel="noopener">
+            <span class="profundizar-medio">The New York Times · The Upshot · 2023</span>
+            <span class="profundizar-titulo">Why are so many American pedestrians dying at night?</span>
+            <span class="profundizar-desc">Cómo la oscuridad explica buena parte de las muertes de peatones.</span>
+          </a>
+          <a class="profundizar-item" href="https://interaktiv.tagesspiegel.de/lab/alle-unfaelle-berlins-auf-einer-karte/" target="_blank" rel="noopener">
+            <span class="profundizar-medio">Tagesspiegel · Berlín</span>
+            <span class="profundizar-titulo">Alle Unfälle Berlins auf einer Karte</span>
+            <span class="profundizar-desc">Todos los accidentes de la ciudad, uno a uno, sobre un mapa.</span>
+          </a>
+        </div>
+        <div class="profundizar-col">
+          <span class="profundizar-etiqueta">Para entender la calle</span>
+          <a class="profundizar-item" href="https://ciudadesquecaminan.org/accion/callegrafias/" target="_blank" rel="noopener">
+            <span class="profundizar-medio">Ciudades que Caminan · 2023</span>
+            <span class="profundizar-titulo">Callegrafías: ¿cómo son las calles españolas?</span>
+            <span class="profundizar-desc">Más de 500 calles de 58 ciudades observadas a pie: el 68 % del espacio público es para el vehículo.</span>
+          </a>
+          <a class="profundizar-item" href="https://www.eldiario.es/madrid/somos/madrid-dedica-coches-61-espacio-disponible-calles_1_11419048.html" target="_blank" rel="noopener">
+            <span class="profundizar-medio">elDiario.es · Somos Madrid</span>
+            <span class="profundizar-titulo">Madrid dedica a los coches el 61 % del espacio disponible en sus calles</span>
+            <span class="profundizar-desc">El reparto del espacio público en la ciudad de este reportaje.</span>
+          </a>
+          <a class="profundizar-item" href="https://www.move-lab.com/projects/what-the-street" target="_blank" rel="noopener">
+            <span class="profundizar-medio">moovel lab</span>
+            <span class="profundizar-titulo">What the Street!? The Mobility Space Report</span>
+            <span class="profundizar-desc">El espacio de 23 ciudades del mundo reordenado en bloques para comparar coche, tren y bici.</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="report-footer">
+    <div class="report-footer-inner">
+      <h3>Datos</h3>
+      <ul>
+        <li>
+          <strong>Accidentes de tráfico de la ciudad de Madrid</strong> (2019-2025)<br>
+          Dataset oficial 300228 · 304.061 personas implicadas analizadas · Policía Municipal<br>
+          <a href="https://datos.madrid.es" target="_blank" rel="noopener">datos.madrid.es</a>
+        </li>
+        <li>
+          <strong>Panel de indicadores de distritos y barrios</strong> (2023)<br>
+          Dataset oficial 300087 · Más de 100 indicadores socioeconómicos por barrio
+        </li>
+        <li>
+          <strong>Barrios municipales de Madrid</strong> · Geometrías oficiales<br>
+          Dataset 300496 · Nomenclátor v3.4.1 · EPSG:25830
+        </li>
+        <li>
+          <strong>Tráfico — intensidad y velocidad</strong> · Dataset 208627<br>
+          5.070 estaciones · Histórico febrero 2026 · 12 millones de medidas
+        </li>
+        <li>
+          <strong>Cruces semaforizados</strong> (300275) · 2.500 cruces georreferenciados
+        </li>
+        <li>
+          <strong>Carriles por tramo viario</strong> (300723) · 17.023 tramos
+        </li>
+        <li>
+          <strong>Ancho medio de viario</strong> · Sistema de Información Geográfica Municipal<br>
+          ArcGIS REST · 30.267 tramos viarios con ancho ponderado
+        </li>
+      </ul>
+
+      <h3>Equipo</h3>
+      <ul>
+        <li><strong>Mario Gertrudix Moreno</strong> — Dataevidence.tech. Análisis estadístico y visualización de datos.</li>
+        <li><strong>Noelia Gertrudix Moreno</strong> — Dataevidence.tech. Desarrollo de la aplicación.</li>
+        <li><strong>Manuel Gertrudix Barrio</strong> — Grupo Ciberimaginario · URJC. Dirección, coordinación y periodismo de datos.</li>
+      </ul>
+
+      <h3>Licencia</h3>
+      <p>Datos derivados bajo licencia <strong>Creative Commons Attribution 4.0 (CC BY 4.0)</strong>, compatible con la licencia de las fuentes originales del Ayuntamiento de Madrid. Código fuente del proyecto bajo licencia <strong>MIT</strong>.</p>
+
+      <h3>Reproducibilidad</h3>
+      <p>El pipeline ETL completo, los datos derivados y el código de la aplicación están disponibles en el proyecto. La <a href="{{ url_for('pages.api_docs') }}">API REST documentada</a> permite consultar exactamente los mismos datos que alimentan este reportaje.</p>
+    </div>
+  </section>
+
+</article>
+
+<script>
+  window.REPORTAJE_DATA = {
+    barrios: {{ barrios|tojson|safe }},
+    summary: {{ summary|tojson|safe }}
+  };
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="{{ url_for('static', filename='js/reportaje.js') }}?v=18"></script>
+{% endblock %}

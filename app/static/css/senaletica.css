@@ -1,0 +1,551 @@
+/* ==========================================================================
+   MADRID A PIE · CAPA «SEÑALÉTICA»
+   El lenguaje gráfico de la propia calle: amarillo de obra, negro, blanco de
+   pintura vial y los colores de las señales (rojo de prohibición, azul de
+   información). Se carga DESPUÉS de style.css y reportaje.css y solo
+   redefine; quitar el <link> devuelve el estilo anterior.
+   ========================================================================== */
+
+:root {
+  --s-amarillo: #ffd100;
+  --s-negro:    #111111;
+  --s-blanco:   #f4f1ea;          /* blanco de pintura vial, algo cálido */
+  --s-rojo:     #c8102e;          /* señal de prohibición */
+  --s-azul:     #1f5aa6;          /* señal de información */
+  --s-gris:     #4a463e;
+
+  --s-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --s-ui:      'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+  --s-texto:   'Source Serif 4', Georgia, serif;
+
+  /* Variables del tema original, reasignadas */
+  --c-primary:    var(--s-negro);
+  --c-primary-dk: #000000;
+  --c-accent:     var(--s-rojo);
+  --c-accent-lt:  #e0485e;
+  --c-dark:       var(--s-negro);
+  --c-bg:         var(--s-blanco);
+  --c-bg-2:       #e9e4d8;
+  --font-base:    var(--s-ui);
+  --radius:       4px;
+  --radius-lg:    6px;
+  --shadow-sm: none;
+  --shadow:    none;
+  --shadow-lg: none;
+  --shadow-red: none;
+
+  --cebra: repeating-linear-gradient(90deg, var(--s-blanco) 0 44px, var(--s-negro) 44px 88px);
+}
+
+body { font-family: var(--s-ui); color: var(--s-negro); background: var(--s-blanco); }
+
+/* Títulos: rotulación de señal ------------------------------------------- */
+h1, h2, h3,
+.section-heading h2,
+.chapter-title,
+.reportaje h1, .reportaje h2, .reportaje h3 {
+  font-family: var(--s-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 0.95;
+  color: var(--s-negro);
+}
+h2 { color: var(--s-negro); }
+h3 { font-weight: 700; line-height: 1.05; }
+.section-heading h2::after,
+.section-heading h2:after { display: none !important; }
+.section-heading h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); border: 0; }
+
+.kicker,
+.section-heading .kicker,
+.chapter-num {
+  display: inline-block;
+  font-family: var(--s-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--s-amarillo) !important;
+  background: var(--s-negro);
+  padding: 4px 10px;
+  border-radius: 0;
+}
+.chapter-num::after { display: none !important; }
+
+/* Enlaces: subrayado de obra --------------------------------------------- */
+a {
+  color: var(--s-negro);
+  text-decoration-color: var(--s-amarillo);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--s-negro); background: var(--s-amarillo); text-decoration-color: var(--s-negro); }
+
+/* Barra de navegación ---------------------------------------------------- */
+.navbar {
+  background: var(--s-negro) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.navbar-brand-title {
+  font-family: var(--s-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: var(--s-amarillo) !important;
+}
+.navbar-brand-sub { color: #c9c4b8 !important; font-family: var(--s-ui); }
+.navbar-brand { border-left-color: var(--s-amarillo) !important; }
+.navbar-brand::before { background: var(--s-amarillo) !important; }
+.navbar-menu a {
+  font-family: var(--s-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-blanco) !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+.navbar-menu a svg { stroke: currentColor; opacity: 0.8; }
+.navbar-menu a:hover { color: var(--s-amarillo) !important; background: transparent !important; }
+.navbar-menu a.active {
+  background: var(--s-amarillo) !important;
+  color: var(--s-negro) !important;
+}
+.navbar-toggle { color: var(--s-amarillo); }
+@media (max-width: 900px) {
+  .navbar-menu { background: var(--s-negro) !important; }
+}
+
+/* Botones y tarjetas: placas --------------------------------------------- */
+.btn,
+button.btn {
+  font-family: var(--s-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--s-amarillo) !important;
+  color: var(--s-negro) !important;
+  border: 3px solid var(--s-negro) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
+}
+.btn:hover { background: var(--s-negro) !important; color: var(--s-amarillo) !important; }
+.btn-outline { background: transparent !important; }
+
+.cta-card,
+.chart-card,
+.stat-card,
+.figure,
+.barrio-card {
+  background: #ffffff;
+  border: 3px solid var(--s-negro) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: none !important;
+}
+.cta-card { color: var(--s-negro); transition: background 0.15s ease; }
+.cta-card:hover { background: var(--s-amarillo) !important; transform: none !important; }
+.cta-card h3 { font-size: 1.7rem; }
+.cta-card p { color: var(--s-negro) !important; }
+.cta-card svg { stroke: var(--s-negro) !important; color: var(--s-negro) !important; }
+.chart-card h3 { font-size: 1.6rem; }
+.chart-card h3 svg { stroke: var(--s-negro); }
+
+/* Cifras: matrículas ----------------------------------------------------- */
+.stat-card .num, .stat-card .value, .stat-value,
+.opening-stat .num {
+  font-family: var(--s-display) !important;
+  font-weight: 800 !important;
+  color: var(--s-negro) !important;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   REPORTAJE
+   ========================================================================== */
+.reportaje {
+  --font-editorial: var(--s-texto);
+  --font-data: var(--s-ui);
+  --c-ink: var(--s-negro);
+}
+.reportaje p, .reportaje .lead, .reportaje .narrative { font-family: var(--s-texto); }
+
+/* Cabecera A3: foto a sangre en blanco y negro, título amarillo ---------- */
+.reportaje-hero,
+.reportaje-hero.with-image {
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+  min-height: 92vh;
+  padding: 72px 64px 140px;
+  background-color: #3b3b3b;
+}
+.reportaje-hero.with-image {
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.62) 60%, rgba(0,0,0,0.78) 100%),
+    var(--hero-image-url, none);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-blend-mode: normal, luminosity;
+}
+.reportaje-hero::before,
+.reportaje-hero-decor { display: none !important; }
+.reportaje-hero::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 64px;
+  background: var(--cebra);
+}
+.reportaje-hero-content {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.reportaje-eyebrow {
+  font-family: var(--s-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 5px 12px !important;
+}
+.reportaje-hero h1 {
+  font-family: var(--s-display) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  text-transform: uppercase;
+  font-size: clamp(4.2rem, 11.5vw, 11rem) !important;
+  line-height: 0.84 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--s-amarillo) !important;
+  text-shadow: none !important;
+  margin: 18px 0 14px !important;
+}
+.reportaje-hero h1 em {
+  font-style: normal !important;
+  color: var(--s-amarillo) !important;
+  display: block;
+}
+.reportaje-hero .hero-subtitle {
+  font-family: var(--s-display) !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.2rem, 2vw, 1.7rem) !important;
+  color: var(--s-blanco) !important;
+  margin-bottom: 18px !important;
+}
+.reportaje-hero .hero-subtitle::after { display: none !important; }
+.reportaje-hero .deck {
+  font-family: var(--s-texto) !important;
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem) !important;
+  line-height: 1.45 !important;
+  max-width: 760px;
+  margin: 0 0 22px !important;
+  text-align: left !important;
+  color: var(--s-blanco) !important;
+}
+.reportaje-hero .deck strong {
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo);
+  padding: 0 4px;
+  border: 0 !important;
+}
+.reportaje-hero .byline { text-align: left !important; align-items: flex-start !important; }
+.reportaje-hero .byline-authors,
+.reportaje-hero .byline-meta,
+.reportaje-hero .byline-collab {
+  justify-content: flex-start !important;
+  font-family: var(--s-display) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e6e1d6 !important;
+}
+.reportaje-hero .byline strong { color: var(--s-amarillo) !important; }
+.scroll-cue { display: none; }
+
+/* Cifras de apertura ------------------------------------------------------ */
+.opening-stats { background: var(--s-amarillo) !important; border: 0 !important; padding: 56px 24px !important; }
+.opening-stat {
+  background: #ffffff;
+  border: 4px solid var(--s-negro);
+  border-radius: 8px;
+  padding: 18px 16px 14px;
+}
+.opening-stat .num { font-size: clamp(2.4rem, 4.4vw, 4rem) !important; line-height: 0.95 !important; }
+.opening-stat .label {
+  font-family: var(--s-display) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--s-negro) !important;
+  font-size: 1rem !important;
+}
+
+/* Capítulos --------------------------------------------------------------- */
+.chapter.alt { background: #efeadf; }
+.chapter.dark { background: var(--s-negro) !important; }
+.chapter.dark .chapter-title,
+.chapter.dark h2, .chapter.dark h3 { color: var(--s-blanco); }
+.chapter-title { font-size: clamp(2.6rem, 5.4vw, 4.6rem) !important; }
+.chapter-title em {
+  font-style: normal !important;
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo);
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.chapter.dark .chapter-title em { color: var(--s-negro) !important; }
+.chapter-deck { font-family: var(--s-texto) !important; font-style: normal; color: var(--s-gris) !important; }
+.chapter.dark .chapter-deck { color: #cfc9bc !important; }
+
+/* Inicial del primer párrafo: placa amarilla */
+.reportaje p.narrative:first-of-type::first-letter {
+  font-family: var(--s-display) !important;
+  font-weight: 800 !important;
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo);
+  padding: 0.04em 0.12em 0 !important;
+  margin-right: 0.12em !important;
+}
+.chapter.dark p.narrative:first-of-type::first-letter { color: var(--s-negro) !important; }
+
+/* Citas: rotuladas, con un tramo de cebra encima */
+.reportaje blockquote {
+  font-family: var(--s-display) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3vw, 2.4rem) !important;
+  line-height: 1.02 !important;
+  color: var(--s-negro) !important;
+  border: 0 !important;
+  padding: 26px 0 0 !important;
+  position: relative;
+  background: none !important;
+}
+.reportaje blockquote::before {
+  content: "" !important;
+  position: absolute; left: 0; top: 0;
+  width: 176px; height: 12px;
+  background: var(--cebra);
+  border: 0; margin: 0;
+}
+.chapter.dark blockquote { color: var(--s-amarillo) !important; }
+.reportaje blockquote cite {
+  font-family: var(--s-ui) !important;
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--s-gris) !important;
+}
+
+/* Cifras destacadas dentro del texto */
+.datapoint {
+  font-family: var(--s-display) !important;
+  font-weight: 700 !important;
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+}
+
+/* Figuras */
+.figure h3 { font-size: 1.6rem; }
+.figure-caption { font-family: var(--s-ui) !important; color: var(--s-gris) !important; }
+
+/* Tarjetas de barrio: caliente = rojo de prohibición, frío = azul de información */
+.barrio-card { border-top-width: 10px !important; border-top-color: var(--s-rojo) !important; }
+.barrio-card.cold { border-top-color: var(--s-azul) !important; }
+.barrio-card .barrio-name { font-family: var(--s-display); font-weight: 800; text-transform: uppercase; }
+
+/* Barra de progreso de lectura */
+.progress-bar { background: var(--s-amarillo) !important; }
+
+/* Separadores: paso de cebra --------------------------------------------- */
+.cebra {
+  height: 56px;
+  background: var(--cebra);
+  border: 0;
+}
+
+/* Pie del sitio ----------------------------------------------------------- */
+footer.site-footer {
+  background: var(--s-negro) !important;
+  color: #d9d4c8 !important;
+  border-top: 0 !important;
+  position: relative;
+  padding-top: 88px !important;
+}
+footer.site-footer::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 40px;
+  background: var(--cebra);
+}
+footer.site-footer h4 {
+  font-family: var(--s-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--s-amarillo) !important;
+}
+footer.site-footer a { color: var(--s-blanco) !important; text-decoration-color: var(--s-amarillo); }
+footer.site-footer a:hover { background: var(--s-amarillo); color: var(--s-negro) !important; }
+
+/* Para profundizar -------------------------------------------------------- */
+.profundizar { background: var(--s-blanco); padding: 72px 0 88px; }
+.profundizar-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.profundizar-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+  border-bottom: 5px solid var(--s-negro);
+  padding-bottom: 12px; margin-bottom: 36px;
+}
+.profundizar-head h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4rem); }
+.profundizar-head span {
+  font-family: var(--s-display); font-weight: 600; font-size: 1.15rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.profundizar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+@media (max-width: 820px) { .profundizar-grid { grid-template-columns: 1fr; } }
+.profundizar-col { display: flex; flex-direction: column; gap: 18px; }
+.profundizar-etiqueta {
+  align-self: flex-start;
+  font-family: var(--s-display); font-weight: 700; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--s-negro); color: var(--s-amarillo); padding: 4px 12px;
+}
+.profundizar-item {
+  display: flex; flex-direction: column; gap: 4px;
+  text-decoration: none !important;
+  border-bottom: 2px solid var(--s-negro);
+  padding-bottom: 14px;
+  color: var(--s-negro);
+}
+.profundizar-item:hover { background: var(--s-amarillo); }
+.profundizar-medio {
+  font-family: var(--s-display); font-weight: 700; font-size: 0.95rem;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.profundizar-titulo { font-family: var(--s-texto); font-weight: 600; font-size: 1.35rem; line-height: 1.25; }
+.profundizar-desc { font-family: var(--s-texto); font-size: 1rem; color: var(--s-gris); }
+
+/* Todo el bloque de la cabecera alineado a la izquierda */
+.reportaje-hero-content > * { margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; align-self: flex-start; }
+.reportaje-hero .byline,
+.reportaje-hero .byline > div { justify-content: flex-start !important; align-items: flex-start !important; text-align: left !important; margin-left: 0 !important; }
+
+/* Entradilla de capítulo sin la barra lateral heredada */
+.chapter-deck { border-left: 0 !important; padding-left: 0 !important; }
+
+/* Franja de las citas: valla de obra (amarillo y negro), visible sobre fondo claro y oscuro */
+.reportaje blockquote::before {
+  background: repeating-linear-gradient(90deg, var(--s-amarillo) 0 22px, var(--s-negro) 22px 44px) !important;
+}
+
+/* Marca de la barra: en una línea */
+.navbar-brand-title { white-space: nowrap; }
+@media (max-width: 1100px) { .navbar-brand-sub { display: none; } }
+
+/* Cabeceras de página (Datos) y de ficha de barrio: amarillo de obra ------ */
+.hero,
+.ficha-header {
+  background: var(--s-amarillo) !important;
+  color: var(--s-negro) !important;
+  position: relative;
+  padding-bottom: 88px !important;
+}
+.hero::before { display: none !important; }
+.hero::after,
+.ficha-header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 40px;
+  background: var(--cebra);
+}
+.hero h1,
+.ficha-header h1 {
+  color: var(--s-negro) !important;
+  font-size: clamp(3rem, 7vw, 6rem) !important;
+  line-height: 0.9 !important;
+}
+.hero-subtitle,
+.ficha-header .distrito {
+  color: var(--s-negro) !important;
+  opacity: 1 !important;
+  font-family: var(--s-texto);
+}
+.hero-meta { color: var(--s-negro) !important; opacity: 1 !important; }
+.hero-meta strong {
+  background: var(--s-negro) !important;
+  color: var(--s-amarillo) !important;
+  border-radius: 0 !important;
+}
+.ficha-actions .btn-outline {
+  color: var(--s-negro) !important;
+  border-color: var(--s-negro) !important;
+  background: transparent !important;
+}
+.ficha-actions .btn-outline:hover { background: var(--s-negro) !important; color: var(--s-amarillo) !important; }
+.stat-label { font-family: var(--s-display); text-transform: uppercase; letter-spacing: 0.03em; color: var(--s-negro) !important; }
+section.alt, .compact.alt { background: #efeadf !important; }
+
+/* Encabezados de sección: etiqueta encima del título */
+.section-heading h2 { display: block !important; padding-bottom: 0 !important; border-bottom: 0 !important; margin-top: 10px; }
+
+/* Placas: sin barra lateral, borde negro completo -------------------------- */
+.stat-card, .finding, .endpoint, .dataset-list li {
+  border: 3px solid var(--s-negro) !important;
+  border-radius: var(--radius-lg) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.stat-card:hover, .finding:hover, .endpoint:hover, .dataset-list li:hover { background: #fffbe6 !important; }
+.finding { border-top: 12px solid var(--s-rojo) !important; }
+.finding-kicker { font-family: var(--s-display); font-weight: 700; letter-spacing: 0.05em; color: var(--s-rojo) !important; }
+.finding-kicker svg { stroke: var(--s-rojo); }
+.finding h3 { font-size: 1.6rem !important; }
+.finding-stat {
+  font-family: var(--s-display);
+  font-size: 1.35rem !important;
+  color: var(--s-negro) !important;
+  background: var(--s-amarillo) !important;
+  border-radius: 0 !important;
+}
+.stat-card svg { color: var(--s-negro) !important; stroke: var(--s-negro); }
+
+/* Margen interior de las placas-enlace */
+.cta-card { padding: 24px 26px !important; display: block; }
+.cta-card svg { width: 30px; height: 30px; }
+.cta-card h3 { margin-top: 10px; }
+
+@media (max-width: 700px) {
+  .reportaje-hero, .reportaje-hero.with-image { padding: 48px 22px 110px; }
+  .reportaje-eyebrow { font-size: 0.8rem !important; }
+}
+
+/* Cifras de apertura: el número se ajusta al ancho de su placa, no al de la ventana */
+.opening-stat { container-type: inline-size; min-width: 0; overflow: hidden; }
+.opening-stat .num {
+  font-size: clamp(1.8rem, 3vw, 3.2rem) !important;   /* respaldo sin container queries */
+  font-size: clamp(1.8rem, 26cqi, 4.2rem) !important;
+  white-space: nowrap;
+}
+
+/* La rotulación condensada no tiene cursiva: sin inclinación sintética */
+.reportaje h1, .reportaje h2, .reportaje h3,
+.chapter-title, .section-heading h2, h1, h2, h3 { font-style: normal !important; }

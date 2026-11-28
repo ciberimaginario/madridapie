@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Ranking · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="compact">
+  <div class="container">
+    <div class="section-heading" style="text-align: left;">
+      <div class="kicker">Ranking</div>
+      <h2>Los 131 barrios comparados</h2>
+      <p class="text-muted">Ordena cualquier columna pinchando en su cabecera. Busca por nombre de barrio.</p>
+    </div>
+
+    <div class="chart-card">
+      <input type="text" id="search-box" placeholder="Buscar barrio o distrito…"
+             style="width: 100%; max-width: 400px; padding: 10px 14px; font-family: var(--font-base); font-size: 0.92rem; border: 1px solid #ccc; border-radius: 4px;">
+    </div>
+
+    <div class="table-wrap">
+      <table class="data" id="tabla-barrios">
+        <thead>
+          <tr>
+            <th data-col="rank_pct_peatones" data-type="num">#</th>
+            <th data-col="nom_barrio">Barrio</th>
+            <th data-col="nom_distrito">Distrito</th>
+            <th class="num" data-col="n_peatones" data-type="num">Peat.</th>
+            <th class="num" data-col="pct_peatones" data-type="num">% peat.</th>
+            <th class="num" data-col="severidad_por_mil" data-type="num">Sever. ‰</th>
+            <th class="num" data-col="n_fallecidos" data-type="num">Fallec.</th>
+            <th class="num" data-col="renta_persona" data-type="num">Renta/p.</th>
+            <th class="num" data-col="intensidad_media" data-type="num">Intens.</th>
+            <th class="num" data-col="vmed_pond" data-type="num">Veloc.</th>
+            <th class="num" data-col="ancho_medio_pond" data-type="num">Ancho m.</th>
+            <th class="num" data-col="n_carriles_pond" data-type="num">Carriles</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in barrios %}
+          <tr data-busqueda="{{ (b.nom_barrio + ' ' + b.nom_distrito)|lower }}">
+            <td><span class="rank {{ 'top' if b.rank_pct_peatones <= 15 else '' }}">{{ b.rank_pct_peatones }}</span></td>
+            <td><strong>{{ b.nom_barrio }}</strong></td>
+            <td>{{ b.nom_distrito }}</td>
+            <td class="num">{{ b.n_peatones }}</td>
+            <td class="num">{{ '%.2f'|format(b.pct_peatones) }}%</td>
+            <td class="num">{{ '%.1f'|format(b.severidad_por_mil) }}</td>
+            <td class="num">{{ b.n_fallecidos }}</td>
+            <td class="num">{% if b.renta_persona %}{{ '{:,.0f}'.format(b.renta_persona).replace(',', '.') }}{% else %}—{% endif %}</td>
+            <td class="num">{% if b.intensidad_media %}{{ '%.0f'|format(b.intensidad_media) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if b.vmed_pond %}{{ '%.1f'|format(b.vmed_pond) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if b.ancho_medio_pond %}{{ '%.1f'|format(b.ancho_medio_pond) }}{% else %}—{% endif %}</td>
+            <td class="num">{% if b.n_carriles_pond %}{{ '%.2f'|format(b.n_carriles_pond) }}{% else %}—{% endif %}</td>
+            <td><a href="{{ url_for('pages.ficha_barrio', cod_barrio=b.cod_barrio) }}" class="btn btn-sm btn-outline">Ver</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-small text-muted mt-4">
+      Intens.: vehículos cada 15 min (laborables). Veloc.: km/h (solo barrios con
+      estaciones de medida, 49 de 131). Ancho m.: ancho medio ponderado de calzada en
+      metros. Carriles: media ponderada por longitud de tramo.
+    </p>
+  </div>
+</section>
+
+<!-- SCATTER PLOTS -->
+<section class="alt">
+  <div class="container">
+    <div class="section-heading" style="text-align: left;">
+      <div class="kicker">Análisis exploratorio</div>
+      <h2>Relaciones entre variables</h2>
+      <p class="text-muted">Cada punto es un barrio. Pasa el cursor para identificarlo.
+        Las correlaciones más fuertes son las viarias (intensidad y velocidad), que superan
+        a las socioeconómicas en magnitud.</p>
+    </div>
+
+    <h3 style="margin-top: 32px;">Variables socioeconómicas</h3>
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Renta × % peatones sobre total</h3>
+        <div id="scatter1" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Renta × Severidad por mil siniestros</h3>
+        <div id="scatter2" class="chart-container"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3>Variables viarias y de tráfico</h3>
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Intensidad de tráfico × % peatones</h3>
+        <div id="scatter5" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Velocidad media × % peatones</h3>
+        <div id="scatter6" class="chart-container"></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 24px;">
+      <div class="chart-card">
+        <h3>Nº carriles × % peatones</h3>
+        <div id="scatter7" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Ancho de calzada × tasa total accidentes</h3>
+        <div id="scatter8" class="chart-container"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <h3>Vulnerabilidad y otras relaciones</h3>
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3>Paro × Vulnerabilidad</h3>
+        <div id="scatter3" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Índice de vulnerabilidad × Severidad</h3>
+        <div id="scatter4" class="chart-container"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>
+  // Datos ya renderizados desde servidor (para los scatter)
+  window.BARRIOS_DATA = {{ barrios|tojson|safe }};
+</script>
+<script src="{{ url_for('static', filename='js/ranking.js') }}"></script>
+{% endblock %}

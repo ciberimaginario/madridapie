@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}{{ barrio.nom_barrio }} · {{ site_name }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+{% endblock %}
+
+{% block content %}
+<header class="ficha-header">
+  <div class="container">
+    <h1>{{ barrio.nom_barrio }}</h1>
+    <div class="distrito">Distrito de {{ barrio.nom_distrito }} · Código {{ '%03d'|format(barrio.cod_barrio) }}</div>
+    <div class="ficha-actions">
+      <a href="{{ url_for('reports.informe_barrio', cod_barrio=barrio.cod_barrio) }}"
+         class="btn">📄 Descargar informe PDF</a>
+      <a href="{{ url_for('api.api_barrio_detalle', cod_barrio=barrio.cod_barrio) }}"
+         class="btn btn-outline">🔌 Ver datos JSON</a>
+      <a href="{{ url_for('pages.ranking') }}" class="btn btn-outline">← Volver al ranking</a>
+    </div>
+  </div>
+</header>
+
+<section class="compact">
+  <div class="container">
+
+    <!-- MÉTRICAS DE SINIESTRALIDAD -->
+    <h2 style="color: var(--c-primary);">Siniestralidad</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ barrio.n_total }}</div>
+        <div class="stat-label">Total implicados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ barrio.n_peatones }}</div>
+        <div class="stat-label">Peatones atropellados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ barrio.n_fallecidos }}</div>
+        <div class="stat-label">Fallecidos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ barrio.n_graves }}</div>
+        <div class="stat-label">Heridos graves</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <div class="grid-3">
+        <div class="stat-card">
+          <div class="stat-value" style="font-size: 1.8rem;">{{ '%.2f'|format(barrio.pct_peatones) }}%</div>
+          <div class="stat-label">% peatones · rank #{{ barrio.rank_pct_peatones }}/131</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="font-size: 1.8rem;">{{ '%.1f'|format(barrio.severidad_por_mil) }}‰</div>
+          <div class="stat-label">Severidad · rank #{{ barrio.rank_severidad }}/131</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="font-size: 1.8rem;">{{ '%.2f'|format(barrio.tasa_peaton_1000_ano) }}</div>
+          <div class="stat-label">Tasa peatones/1.000 hab · rank #{{ barrio.rank_tasa_peaton }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXTO SOCIOECONÓMICO -->
+    <h2 style="color: var(--c-primary); margin-top: 48px;">Contexto socioeconómico</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ '{:,.0f}'.format(barrio.poblacion).replace(',', '.') }}</div>
+        <div class="stat-label">Habitantes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.renta_persona %}{{ '{:,.0f} €'.format(barrio.renta_persona).replace(',', '.') }}{% else %}—{% endif %}</div>
+        <div class="stat-label">Renta por persona</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.tasa_paro %}{{ '%.1f'|format(barrio.tasa_paro) }}%{% else %}—{% endif %}</div>
+        <div class="stat-label">Tasa de paro</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.densidad_hab_ha %}{{ '%.0f'|format(barrio.densidad_hab_ha) }}{% else %}—{% endif %}</div>
+        <div class="stat-label">hab / ha</div>
+      </div>
+    </div>
+
+    <!-- TRÁFICO Y DISEÑO VIARIO -->
+    <h2 style="color: var(--c-primary); margin-top: 48px;">Tráfico y diseño viario</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.intensidad_media %}{{ '%.0f'|format(barrio.intensidad_media) }}{% else %}—{% endif %}</div>
+        <div class="stat-label">Intensidad media (veh/15min)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.vmed_pond %}{{ '%.1f'|format(barrio.vmed_pond) }} km/h{% else %}—{% endif %}</div>
+        <div class="stat-label">Velocidad media circulación</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.ancho_medio_pond %}{{ '%.1f'|format(barrio.ancho_medio_pond) }} m{% else %}—{% endif %}</div>
+        <div class="stat-label">Ancho medio de calzada</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.n_carriles_pond %}{{ '%.2f'|format(barrio.n_carriles_pond) }}{% else %}—{% endif %}</div>
+        <div class="stat-label">Carriles ponderados</div>
+      </div>
+    </div>
+    <div class="stats-grid" style="margin-top: 16px;">
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.carga_media %}{{ '%.1f'|format(barrio.carga_media) }}%{% else %}—{% endif %}</div>
+        <div class="stat-label">Carga media (% saturación)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.densidad_cruces_km2 %}{{ '%.1f'|format(barrio.densidad_cruces_km2) }}{% else %}—{% endif %}</div>
+        <div class="stat-label">Cruces semaforizados / km²</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.intensidad_hora_punta %}{{ '%.0f'|format(barrio.intensidad_hora_punta) }}{% else %}—{% endif %}</div>
+        <div class="stat-label">Intensidad en hora punta</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{% if barrio.pct_calles_3plus_carriles %}{{ '%.1f'|format(barrio.pct_calles_3plus_carriles) }}%{% else %}—{% endif %}</div>
+        <div class="stat-label">% calles con 3+ carriles</div>
+      </div>
+    </div>
+
+    <!-- CHARTS: EVOLUCIÓN + PATRÓN HORARIO -->
+    <div class="grid-2" style="margin-top: 40px;">
+      <div class="chart-card">
+        <h3>Evolución anual</h3>
+        <div id="chart-evolucion" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Patrón horario</h3>
+        <div id="chart-hora" class="chart-container"></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 24px;">
+      <div class="chart-card">
+        <h3>Tipos de accidente más frecuentes</h3>
+        <div id="chart-tipos" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Distribución geográfica</h3>
+        <div id="mapa-barrio" style="height: 360px; border-radius: 4px;"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  window.FICHA_DATA = {
+    cod_barrio: {{ barrio.cod_barrio }},
+    nom_barrio: {{ barrio.nom_barrio|tojson }},
+    evolucion: {{ evolucion|tojson|safe }},
+    por_tipo:  {{ por_tipo|tojson|safe }},
+    por_hora:  {{ por_hora|tojson|safe }},
+    accidentes_sample: {{ accidentes[:500]|tojson|safe }}
+  };
+</script>
+<script src="{{ url_for('static', filename='js/ficha.js') }}"></script>
+{% endblock %}

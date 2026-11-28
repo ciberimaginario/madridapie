@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  madrid-vertical:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: madrid-vertical:latest
+    container_name: madrid-vertical-app
+    restart: unless-stopped
+    # Exponemos solo a localhost del host; Nginx del host hace el reverse proxy
+    ports:
+      - "127.0.0.1:5080:5080"
+    environment:
+      - GUNICORN_WORKERS=3
+      - GUNICORN_LOGLEVEL=info
+      - SECRET_KEY=${SECRET_KEY:-cambiar-en-produccion-generar-con-openssl}
+      - FLOW_URL=https://a.flow.gl/flow/ohttwii?embed=true
+
+    volumes:
+      - ./app:/app/app:ro
+
+    networks:
+      - madridvertical-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  madridvertical-network:
+    name: madridvertical-network
+    driver: bridge

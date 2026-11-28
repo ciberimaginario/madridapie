@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}{{ site_name }} — Desigualdad en la siniestralidad peatonal de Madrid{% endblock %}
+
+{% block content %}
+<header class="hero">
+  <div class="container hero-content">
+    <h1>{{ site_name }}</h1>
+    <p class="hero-subtitle">
+      La siniestralidad peatonal en Madrid no está repartida por igual. Donde menos se gana,
+      el peatón es desproporcionadamente víctima. Donde más se gana, el accidente es más grave.
+      Y por encima de la renta, manda el diseño viario.
+    </p>
+    <p class="hero-meta">
+      Análisis de <strong>{{ '{:,}'.format(summary.metadata.n_personas_implicadas).replace(',', '.') }}
+      personas implicadas</strong> en accidentes entre 2019 y 2025, en los 131 barrios oficiales ·
+      Datos del Ayuntamiento de Madrid.
+    </p>
+  </div>
+</header>
+
+<!-- CIFRAS CABECERA -->
+<section class="compact alt">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ summary.metadata.n_barrios }}</div>
+        <div class="stat-label">Barrios oficiales analizados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ '{:,}'.format(summary.metadata.n_peatones).replace(',', '.') }}</div>
+        <div class="stat-label">Peatones implicados 2019-2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">87</div>
+        <div class="stat-label">Peatones fallecidos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ '{:.2f}'.format(summary.hallazgos_clave.ratio_pct_peatones_worst_best).replace('.', ',') }}×</div>
+        <div class="stat-label">Ratio peor / mejor barrio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HALLAZGOS -->
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">Hallazgos del estudio</div>
+      <h2>Tres capas de desigualdad</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="finding">
+        <div class="finding-kicker">
+          {{ icon('trending-down') }}
+          Desigualdad #1 — Vulnerabilidad peatonal
+        </div>
+        <h3>Donde hay menos renta, el peatón es desproporcionadamente víctima</h3>
+        <p>
+          En los barrios con mayor renta, solo 1 de cada 50-70 personas implicadas en un accidente
+          es peatón. En los barrios con menor renta y mayor vulnerabilidad territorial, la proporción
+          se duplica: cerca del 5-7%. <strong>La correlación negativa es estadísticamente significativa</strong>.
+        </p>
+        <p class="finding-stat">
+          r = {{ '%+.3f'|format(summary.correlaciones_principales.pct_peatones_vs_renta_hogares.r) }}
+          · R² = {{ '%.3f'|format(summary.correlaciones_principales.pct_peatones_vs_renta_hogares.r ** 2) }}
+          · p &lt; 0,001 · n = 131
+        </p>
+        <p>Renta neta media de los hogares (Urban Audit) × % peatones sobre el total de implicados.
+          La renta del barrio explica por sí sola el 18,9% de la varianza de la sobre-implicación
+          peatonal.</p>
+      </div>
+
+      <div class="finding">
+        <div class="finding-kicker">
+          {{ icon('trending-up') }}
+          Desigualdad #2 — Severidad del accidente
+        </div>
+        <h3>La severidad sube con la renta</h3>
+        <p>
+          La severidad media por siniestro es sistemáticamente mayor en distritos de alta renta como
+          Chamberí, Chamartín o Salamanca. Probablemente por diseño viario (avenidas amplias y
+          velocidades más altas) más que por comportamientos individuales. <strong>La correlación
+          positiva también es significativa</strong>.
+        </p>
+        <p class="finding-stat">
+          r = {{ '%+.3f'|format(summary.correlaciones_principales.severidad_vs_renta_persona.r) }}
+          · R² = {{ '%.3f'|format(summary.correlaciones_principales.severidad_vs_renta_persona.r ** 2) }}
+          · p &lt; 0,001 · n = 131
+        </p>
+        <p>Renta media disponible por persona × graves + fallecidos por cada mil siniestros.
+          La renta explica el 12,0% de la varianza de la severidad.</p>
+      </div>
+    </div>
+
+    <div class="finding" style="margin-top: 24px; border-left-color: var(--c-primary);">
+      <div class="finding-kicker">
+        {{ icon('activity') }}
+        Hallazgo #3 — La pista del tráfico
+      </div>
+      <h3>Cuando se incorpora el tráfico, el predictor #1 ya no es la renta</h3>
+      <p>
+        Los <strong>5.070 puntos de medida del Ayuntamiento</strong> revelan que la
+        <strong>intensidad de tráfico</strong> y la <strong>velocidad de circulación</strong>
+        son predictores más fuertes que la renta. Cuando se añaden al modelo OLS multivariable
+        que explica el % de peatones entre los implicados, el R² ajustado salta del
+        <strong>26,8%</strong> al <strong>51,2%</strong>: casi se
+        duplica. La correlación más fuerte de todo el estudio es la intensidad de tráfico
+        en hora punta vs % de peatones implicados.
+      </p>
+      <p class="finding-stat">
+        Intensidad punta × % peatones: r = −0,591 · R² = 0,349 · p &lt; 10⁻¹³
+      </p>
+      <p>El diseño viario (cuántos vehículos pasan, a qué velocidad, por calles de cuántos
+        carriles) explica buena parte de lo que parecía una desigualdad puramente económica.</p>
+    </div>
+
+    <div class="pullquote">
+      «Madrid no tiene <em>una</em> siniestralidad, tiene varias desigualdades superpuestas.
+      Bajo la primera capa (la renta) hay otra (la geografía del coche) que el portal
+      municipal de datos abiertos ya contiene. El análisis no inventa el patrón: lo
+      saca a la luz.»
+      <footer>Conclusión del análisis · Grupo Ciberimaginario + Dataevidence.tech</footer>
+    </div>
+  </div>
+</section>
+
+<!-- TOP BARRIOS -->
+<section class="alt">
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">Ranking</div>
+      <h2>Los 10 barrios más vulnerables</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Barrio</th>
+            <th>Distrito</th>
+            <th class="num">% peatones</th>
+            <th class="num">Renta/persona</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in summary.top10_pct_peatones %}
+          <tr>
+            <td><span class="rank top">{{ loop.index }}</span></td>
+            <td><strong>{{ b.nom_barrio }}</strong></td>
+            <td>{{ b.nom_distrito }}</td>
+            <td class="num">{{ '%.2f'|format(b.pct_peatones) }}%</td>
+            <td class="num">{{ '{:,.0f} €'.format(b.renta_persona).replace(',', '.') if b.renta_persona else '—' }}</td>
+            <td><a href="{{ url_for('pages.ficha_barrio', cod_barrio=b.cod_barrio) }}" class="btn btn-sm btn-outline">Ver ficha</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-center mt-4">
+      <a href="{{ url_for('pages.ranking') }}" class="btn">
+        Ver ranking completo de los 131 barrios {{ icon('arrow-right') }}
+      </a>
+    </p>
+  </div>
+</section>
+
+<!-- EXPLORAR -->
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="kicker">Explora los datos</div>
+      <h2>Cómo navegar el estudio</h2>
+    </div>
+    <div class="grid-3">
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('map') }} Mapa</h3>
+        <p>Los 131 barrios sobre mapa coroplético interactivo. Alterna entre 11 indicadores
+           organizados en tres grupos: siniestralidad, socioeconómico y tráfico/diseño viario.</p>
+        <a href="{{ url_for('pages.mapa') }}" class="btn btn-outline btn-sm">Abrir mapa {{ icon('arrow-right') }}</a>
+      </div>
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('bar-chart') }} Ranking</h3>
+        <p>Tabla ordenable con 12 métricas por barrio + 8 gráficos de dispersión que
+           cruzan socio, viario y siniestralidad.</p>
+        <a href="{{ url_for('pages.ranking') }}" class="btn btn-outline btn-sm">Abrir ranking {{ icon('arrow-right') }}</a>
+      </div>
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('box') }} Inmersivos</h3>
+        <p>Dos experiencias: una visualización de datos en 3D con Flow Immersive y «El cruce»,
+           un recorrido en realidad virtual para vivir el reportaje desde la acera.</p>
+        <a href="{{ url_for('pages.inmersivo') }}" class="btn btn-outline btn-sm">Experiencias inmersivas {{ icon('arrow-right') }}</a>
+      </div>
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('flask') }} Metodología</h3>
+        <p>Fuentes oficiales, ETL con spatial join 99,9% exitoso, regresión OLS y modelo Random Forest
+           con validación cruzada.</p>
+        <a href="{{ url_for('pages.metodologia') }}" class="btn btn-outline btn-sm">Ver metodología {{ icon('arrow-right') }}</a>
+      </div>
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('code') }} API</h3>
+        <p>API REST documentada para reutilización. Descarga CSV/JSON. Licencia CC BY 4.0.</p>
+        <a href="{{ url_for('pages.api_docs') }}" class="btn btn-outline btn-sm">Documentación API {{ icon('arrow-right') }}</a>
+      </div>
+      <div class="stat-card">
+        <h3 class="mt-0">{{ icon('download') }} Descarga</h3>
+        <p>Accede al dataset completo procesado y reutilízalo en tu propio análisis.</p>
+        <a href="{{ url_for('api.api_descarga', formato='csv') }}" class="btn btn-outline btn-sm">Descargar CSV {{ icon('arrow-right') }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

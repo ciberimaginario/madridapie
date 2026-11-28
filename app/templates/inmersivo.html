@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Interactivos · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="compact">
+  <div class="container">
+    <div class="section-heading" style="text-align: left;">
+      <div class="kicker">Interactivos</div>
+      <h2>Cuatro maneras de extender el reportaje</h2>
+      <p class="text-muted">
+        <em>Mapa de un atropello</em> cuenta el problema con datos. Estos cuatro interactivos prolongan
+        esa historia a distintas escalas, <strong>de la ciudad entera al cuerpo de una vecina</strong>:
+        primero se mira Madrid desde arriba, después se baja a un paso de cebra, luego se recorre un
+        barrio a pie y, al final, se camina junto a una persona mayor. Los dos primeros se construyen
+        con los datos del reportaje; los dos últimos nacen del trabajo de campo del módulo de
+        Periodismo Geoespacial del máster.
+      </p>
+    </div>
+
+    <div class="grid-2 mb-4">
+      <a href="#visualizacion" class="cta-card">
+        {{ icon('bar-chart') }}
+        <h3>1 · La ciudad</h3>
+        <p><strong>Visualización de datos en 3D.</strong> Los 131 barrios convertidos en columnas, en
+           siete pasos narrados sobre renta, gravedad y tráfico.</p>
+        <p class="text-small text-muted">Flow Immersive · navegador y gafas VR</p>
+      </a>
+      <a href="#recorrido-vr" class="cta-card">
+        {{ icon('glasses') }}
+        <h3>2 · El cruce</h3>
+        <p><strong>Recorrido en realidad virtual.</strong> Calles construidas con los datos de los
+           barrios y una decisión en cada paso de cebra.</p>
+        <p class="text-small text-muted">Unity + WebXR · navegador y gafas VR</p>
+      </a>
+      <a href="#trabajo-campo" class="cta-card">
+        {{ icon('map') }}
+        <h3>3 · El barrio <span style="display:inline-block; margin-left:8px; padding:2px 8px; border-radius:999px; border:1px solid currentColor; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; vertical-align:middle; color:#9a6a1f;">Borrador</span></h3>
+        <p><strong>Mapa narrativo del trabajo de campo.</strong> Cuatro barrios alrededor de
+           Manuel Becerra observados a pie por los estudiantes del máster.</p>
+        <p class="text-small text-muted">ArcGIS StoryMaps + QuickCapture · en elaboración</p>
+      </a>
+      <a href="#un-dia-con-maria" class="cta-card">
+        {{ icon('heart-pulse') }}
+        <h3>4 · La persona</h3>
+        <p><strong>«Un día con María».</strong> Doscientos metros hasta la panadería vistos por una
+           vecina de 82 años, un personaje construido a partir de los datos, con un recorrido
+           interactivo en 360°.</p>
+        <p class="text-small text-muted">Shorthand + ThingLink</p>
+      </a>
+    </div>
+
+    <div class="section-heading" id="visualizacion" style="text-align: left; margin-top: 48px;">
+      <div class="kicker">1 · Visualización de datos</div>
+      <h2>Recorre la desigualdad peatonal en 3D</h2>
+      <p class="text-muted">
+        Visualización narrativa con Flow Immersive: los 131 barrios de Madrid convertidos en columnas
+        tridimensionales. En siete pasos, el recorrido reproduce el hilo del reportaje: la renta,
+        la severidad de los accidentes y, finalmente, el tráfico como factor que mejor explica
+        dónde está el peatón en riesgo.
+      </p>
+    </div>
+
+    <div class="flow-container">
+      <iframe src="{{ flow_url }}"
+              allowfullscreen="true"
+              scrolling="no"
+              frameborder="no"
+              allow="vr; gyroscope; accelerometer; xr"
+              loading="lazy"
+              title="Mapa de un atropello — visualización inmersiva con Flow"></iframe>
+    </div>
+
+    <p class="text-small text-muted mt-4 text-center">
+      Visualización creada con <a href="https://flow.gl" target="_blank" rel="noopener">Flow Immersive</a>.
+      Usa el ratón, teclado o gestos táctiles para navegar. Compatible con visores de
+      realidad virtual (WebXR). Si la visualización no carga,
+      <a href="{{ flow_url }}" target="_blank" rel="noopener">ábrela directamente en Flow</a>.
+    </p>
+
+    <p class="text-small text-muted text-center">
+      Narración y música de fondo. Música: «Bucle de fondo de presentación», de WarmWolf,
+      con licencia de Envato. La música no está incluida en la licencia CC BY 4.0 del proyecto.
+    </p>
+
+    <div class="grid-2 mt-4" style="margin-top: 40px;">
+      <div class="chart-card">
+        <h3 class="mt-0">¿Qué estás viendo?</h3>
+        <p>
+          Cada columna es uno de los 131 barrios oficiales de Madrid. Su altura representa el
+          <strong>porcentaje de peatones sobre el total de personas implicadas en accidentes</strong>
+          (2019-2025). Cuanto más alta, más peso tiene el peatón en la siniestralidad de ese barrio.
+        </p>
+        <p>
+          El color cambia en cada paso para contar la historia: primero la <strong>renta</strong>
+          (rojo intenso para las rentas más bajas, crema para las más altas), después la
+          <strong>severidad</strong> (la altura pasa a medir heridos graves y fallecidos por cada mil
+          implicados) y, por último, la <strong>intensidad del tráfico</strong>.
+        </p>
+      </div>
+      <div class="chart-card">
+        <h3 class="mt-0">Lectura inmersiva</h3>
+        <p>
+          Donde menos renta hay, más peso tiene el peatón entre los implicados (r = −0,44). Pero en
+          los barrios de renta alta los accidentes, aunque con menos peatones, son más graves
+          (r = +0,35).
+        </p>
+        <p>
+          El giro llega con el tráfico: donde el coche manda, el peatón desaparece de la
+          estadística (r = −0,59 en hora punta), un predictor más potente que la renta. Los zooms
+          finales lo muestran en miniatura: Atocha frente a Acacias, y los cuatro barrios de
+          Manuel Becerra, con rentas casi iguales y comportamientos opuestos.
+        </p>
+      </div>
+        </div>
+
+    <div class="section-heading" id="recorrido-vr" style="text-align: left; margin-top: 64px;">
+      <div class="kicker">2 · Recorrido en realidad virtual</div>
+      <h2>«El cruce»: ponte en el lugar del peatón</h2>
+      <p class="text-muted">
+        Un recorrido por calles de Madrid construidas con los datos abiertos de sus 131 barrios
+        (carriles, anchura, velocidad y tráfico). En cada cruce tendrás que decidir, y cada decisión
+        te lleva a uno de los temas del reportaje: la renta del barrio, la gravedad de los
+        atropellos, el tráfico, los límites de velocidad de Atocha y Acacias y el cruce de
+        Manuel Becerra.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3 class="mt-0">Cómo se juega</h3>
+        <p>
+          Se avanza pulsando los botones de cada escena. Conviene usar auriculares: hay locución y
+          sonido de calle. Funciona en el navegador del ordenador o del móvil y, con gafas de
+          realidad virtual, con el botón <strong>«Entrar en VR»</strong>: apunta a los botones con
+          el mando y pulsa el gatillo.
+        </p>
+      </div>
+      <div class="chart-card" style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+        <p class="mt-0">
+          La experiencia se abre a pantalla completa en una página aparte, para que el visor de
+          realidad virtual pueda tomar el control.
+        </p>
+        <p class="mt-0">
+          <a href="https://ciberimaginario.cloud/projects/xr-madridapie/" target="_blank" rel="noopener" class="btn">
+            Entrar en «El cruce» {{ icon('external-link') }}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading" id="trabajo-campo" style="text-align: left; margin-top: 64px;">
+      <div class="kicker">3 · Trabajo de campo · borrador en elaboración</div>
+      <h2>Cuatro barrios, cuatro miradas desde Manuel Becerra</h2>
+      <p class="text-muted">
+        Los datos señalan Manuel Becerra como el lugar donde cuatro barrios con rentas parecidas
+        se comportan de forma opuesta. El módulo de Periodismo Geoespacial del máster salió a
+        comprobarlo sobre el terreno: cuatro equipos de estudiantes recorrieron Goya, Fuente del
+        Berro, Guindalera y Lista y registraron con el móvil incidencias peatonales
+        georreferenciadas (pasos peligrosos, aceras invadidas, conductas de riesgo…), clasificadas
+        en ocho categorías. El resultado es un mapa narrativo que cruza lo que dicen los datos
+        oficiales con lo que se ve a pie de calle.
+      </p>
+    </div>
+
+    <div class="chart-card mb-4" style="border-left: 4px solid #c8923a; background: #fdf8ef;">
+      <p class="mt-0" style="margin-bottom:0;">
+        <strong>Borrador en elaboración.</strong> Lo mostramos para enseñar cómo se construye la narrativa:
+        el mapa de observaciones y la estructura del relato ya están, pero los textos de cada barrio y
+        las conclusiones todavía se están redactando, y algunas partes aparecen con las indicaciones de
+        trabajo para los equipos. Las cifras del reportaje son las de esta web.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3 class="mt-0">Cómo se hizo</h3>
+        <p>
+          Las observaciones se capturaron con <strong>ArcGIS QuickCapture</strong>, una por punto y
+          con su categoría, y se montaron en un <strong>ArcGIS StoryMap</strong> con mapas
+          filtrables por barrio y por tipo de incidencia. Cada pareja del módulo cuenta lo que vio
+          en su barrio y propone una medida concreta.
+        </p>
+      </div>
+      <div class="chart-card" style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+        <p class="mt-0">
+          Reportaje colectivo del módulo de Periodismo Geoespacial · Máster en Periodismo de Investigación, Nuevas Narrativas, Datos, Factchecking, Transparencia e Inteligencia Artificial (URJC), curso 2025-26. Dirección: Manuel Gértrudix. Producción: Grupo
+          Ciberimaginario.
+        </p>
+        <p class="mt-0">
+          <a href="https://storymaps.arcgis.com/stories/338a59ab94484511b7614d75eec7620e" target="_blank" rel="noopener" class="btn">
+            Ver el borrador del mapa narrativo {{ icon('external-link') }}
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="section-heading" id="un-dia-con-maria" style="text-align: left; margin-top: 64px;">
+      <div class="kicker">4 · Relato en primera persona</div>
+      <h2>«Un día con María»</h2>
+      <p class="text-muted">
+        María tiene 82 años, camina con bastón y vive en un segundo sin ascensor. Cada lunes sale a
+        comprar el pan, a doscientos metros de su portal. El relato baja del modelo estadístico al
+        cuerpo: lo que la calle le pide a una persona mayor. Casi la mitad de los peatones que
+        murieron atropellados en Madrid entre 2019 y 2025 (43 de 87) tenían 65 años o más.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="chart-card">
+        <h3 class="mt-0">Camina con María</h3>
+        <p>
+          <strong>María es un personaje construido</strong> a partir de los datos del reportaje y
+          del trabajo de campo: su edad, su forma de caminar y su recorrido reproducen el perfil de
+          las personas mayores, el grupo más afectado entre los peatones fallecidos. La voz del
+          relato es sintética.
+        </p>
+        <p>
+          El reportaje se lee en <strong>Shorthand</strong> e incluye un recorrido en
+          <strong>ThingLink</strong> con imágenes 360°: el lector acompaña a María desde el portal
+          hasta la panadería y se detiene en cada una de las decisiones que tiene que tomar por el
+          camino.
+        </p>
+      </div>
+      <div class="chart-card" style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+        <p class="mt-0">
+          Reportaje del módulo de Periodismo Geoespacial · Máster en Periodismo de Investigación, Nuevas Narrativas, Datos, Factchecking, Transparencia e Inteligencia Artificial (URJC), curso 2025-26 · Grupo Ciberimaginario.
+        </p>
+        <p class="mt-0">
+          <a href="https://universidad-rey-juan-carlos.shorthandstories.com/undiaconmaria/index.html" target="_blank" rel="noopener" class="btn">
+            Caminar con María {{ icon('external-link') }}
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

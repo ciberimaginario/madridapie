@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Página no encontrada · {{ site_name }}{% endblock %}
+
+{% block content %}
+<style>
+  .e404 { padding: 72px 0 0; overflow: hidden; }
+  .e404-grid { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: center; }
+  .e404-signal {
+    background: #1c1c1c; border-radius: 22px; padding: 18px; width: 200px;
+    box-shadow: var(--shadow-lg), inset 0 0 0 4px #2a2a2a; margin: 0 auto;
+  }
+  .e404-lamp {
+    background: #0d0d0d; border-radius: 14px; height: 150px; display: flex;
+    align-items: center; justify-content: center; margin-bottom: 14px;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,.8);
+  }
+  .e404-lamp svg { height: 112px; width: auto; }
+  .e404-lamp.red svg { fill: #ff3b30; filter: drop-shadow(0 0 10px rgba(255,59,48,.75)); animation: e404-blink 1.6s ease-in-out infinite; }
+  .e404-lamp.green svg { fill: #1f3b2a; }
+  .e404-count {
+    font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 2.6rem;
+    letter-spacing: 4px; color: #ff3b30; text-align: center; background: #0d0d0d;
+    border-radius: 10px; padding: 6px 0; text-shadow: 0 0 8px rgba(255,59,48,.8);
+  }
+  @keyframes e404-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .e404-lamp.red svg { animation: none; } }
+  .e404 .kicker { color: var(--c-primary); font-weight: 700; font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase; }
+  .e404 h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; color: var(--c-dark); margin: 6px 0 18px; }
+  .e404-lead { font-size: 1.12rem; color: var(--c-medium); margin-bottom: 28px; max-width: 560px; }
+  .e404-ways { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .e404-fact {
+    border-left: 4px solid var(--c-primary); padding: 10px 16px; background: var(--c-white);
+    color: var(--c-dark-soft); max-width: 560px; box-shadow: var(--shadow-sm); border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .e404-zebra {
+    height: 70px; margin-top: 64px;
+    background: repeating-linear-gradient(90deg, #2b2b2b 0 46px, #f2f2f2 46px 92px);
+    border-top: 8px solid #2b2b2b; border-bottom: 8px solid #2b2b2b;
+  }
+  @media (max-width: 720px) {
+    .e404 { padding-top: 40px; }
+    .e404-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
+    .e404-signal { width: 160px; } .e404-lamp { height: 118px; } .e404-lamp svg { height: 86px; }
+    .e404-lead, .e404-fact { margin-left: auto; margin-right: auto; }
+    .e404-ways { justify-content: center; } .e404-fact { text-align: left; }
+  }
+</style>
+
+<section class="e404">
+  <div class="container">
+    <div class="e404-grid">
+      <div class="e404-signal" role="img" aria-label="Semáforo de peatones en rojo con la cuenta atrás marcando 404">
+        <div class="e404-lamp red">
+          <svg viewBox="0 0 40 90" aria-hidden="true">
+            <circle cx="20" cy="9" r="8"/>
+            <path d="M9 21h22a3 3 0 0 1 3 3v26a3 3 0 0 1-6 0V33h-1v51a4 4 0 0 1-8 0V58h-2v26a4 4 0 0 1-8 0V33h-1v17a3 3 0 0 1-6 0V24a3 3 0 0 1 3-3z"/>
+          </svg>
+        </div>
+        <div class="e404-lamp green">
+          <svg viewBox="0 0 48 90" aria-hidden="true">
+            <circle cx="26" cy="9" r="8"/>
+            <path d="M21 20h9a4 4 0 0 1 4 3l3 14 8 5a3 3 0 0 1-3 5l-10-6-2-8-3 15 9 12 5 18a4 4 0 0 1-8 2l-5-16-8-9-4 17-11 9a4 4 0 0 1-5-6l9-8 7-38-6 4-3 10a3 3 0 0 1-6-2l4-12a4 4 0 0 1 2-2z"/>
+          </svg>
+        </div>
+        <div class="e404-count" aria-hidden="true">404</div>
+      </div>
+
+      <div>
+        <div class="kicker">Error 404 · Página no encontrada</div>
+        <h1>Espera en la acera: este paso no lleva a ninguna parte</h1>
+        <p class="e404-lead">
+          La página que buscas no existe o el enlace está roto. Si buscabas la ficha de un barrio,
+          puede que el código no sea válido. Cruza mejor por uno de estos pasos:
+        </p>
+        <div class="e404-ways">
+          <a href="{{ url_for('pages.reportaje') }}" class="btn">{{ icon('file-text') }} Reportaje</a>
+          <a href="{{ url_for('pages.mapa') }}" class="btn btn-outline">{{ icon('map') }} Mapa</a>
+          <a href="{{ url_for('pages.ranking') }}" class="btn btn-outline">{{ icon('list') }} Ranking</a>
+          <a href="{{ url_for('pages.inmersivo') }}" class="btn btn-outline">{{ icon('box') }} Inmersivos</a>
+        </div>
+        <p class="e404-fact">
+          Aquí solo te has perdido. En la calle, esperar al verde no siempre basta:
+          entre 2019 y 2025, <strong>87 peatones murieron atropellados</strong> en Madrid.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="e404-zebra" aria-hidden="true"></div>
+</section>
+{% endblock %}

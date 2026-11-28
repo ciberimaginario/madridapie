@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}API · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section>
+  <div class="container-narrow">
+    <div class="section-heading" style="text-align: left;">
+      <div class="kicker">Reutilización de datos</div>
+      <h2>API REST documentada</h2>
+      <p class="text-muted">
+        Todos los datos procesados están disponibles vía API JSON con CORS habilitado. Licencia CC BY 4.0.
+      </p>
+    </div>
+
+    <h3>Formato y convenciones</h3>
+    <p>
+      La API devuelve siempre JSON UTF-8 con CORS abierto. Las respuestas se devuelven envueltas en
+      un objeto con los datos y, cuando aplica, el conteo <code>n</code> y parámetros como
+      <code>limit</code>. Los errores se devuelven como HTTP 404 con un pequeño cuerpo HTML.
+    </p>
+
+    <h3>Endpoints</h3>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/summary</span>
+      <p class="endpoint-desc">Hallazgos globales del estudio: metadatos, correlaciones principales, rankings, Gini, resultados de OLS y Random Forest.</p>
+      <div class="endpoint-example"><code>curl https://madridapie.ciberimaginario.cloud/api/summary</code></div>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/barrios</span>
+      <p class="endpoint-desc">Los 131 barrios con todas sus métricas de siniestralidad,
+        variables socioeconómicas y variables de tráfico/diseño viario.</p>
+      <div class="endpoint-example"><code>curl https://madridapie.ciberimaginario.cloud/api/barrios</code></div>
+      <p class="text-small text-muted" style="margin-top: 8px;">
+        <strong>Campos disponibles por barrio</strong>:
+      </p>
+      <ul class="text-small text-muted" style="font-size: 0.86rem; margin-left: 20px; line-height: 1.7;">
+        <li><strong>Identificación</strong>: <code>cod_barrio</code>, <code>nom_barrio</code>, <code>cod_distrito</code>, <code>nom_distrito</code></li>
+        <li><strong>Demografía</strong>: <code>poblacion</code>, <code>superficie_ha</code>, <code>densidad_hab_ha</code>, <code>edad_media</code>, <code>pct_mayores_65</code>, <code>tam_hogar</code>, <code>pct_migrantes</code></li>
+        <li><strong>Socioeconómicas</strong>: <code>renta_persona</code>, <code>renta_hogares</code>, <code>tasa_paro</code>, <code>indice_vuln</code></li>
+        <li><strong>Siniestralidad</strong>: <code>n_total</code>, <code>n_peatones</code>, <code>n_fallecidos</code>, <code>n_graves</code>, <code>pct_peatones</code>, <code>severidad_por_mil</code>, <code>tasa_peaton_1000_ano</code></li>
+        <li><strong>Tráfico y diseño viario</strong>:
+          <code>ancho_medio_pond</code>, <code>pct_calle_estrecha</code>, <code>pct_calle_amplia</code>,
+          <code>n_carriles_pond</code>, <code>pct_calles_3plus_carriles</code>,
+          <code>n_cruces_semaforizados</code>, <code>densidad_cruces_km2</code>,
+          <code>intensidad_media</code>, <code>intensidad_hora_punta</code>,
+          <code>carga_media</code>, <code>vmed_pond</code></li>
+        <li><strong>Rankings</strong>: <code>rank_pct_peatones</code>, <code>rank_severidad</code>, <code>rank_tasa_peaton</code></li>
+      </ul>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/barrio/&lt;cod_barrio&gt;</span>
+      <p class="endpoint-desc">Detalle de un barrio concreto + su evolución anual de siniestralidad.</p>
+      <div class="endpoint-example"><code>curl https://madridapie.ciberimaginario.cloud/api/barrio/115</code></div>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/accidentes</span>
+      <p class="endpoint-desc">
+        Accidentes filtrables. Parámetros:
+        <code>cod_barrio</code>, <code>year</code>, <code>tipo_persona</code>,
+        <code>gravedad</code>, <code>limit</code> (máx 5.000).
+      </p>
+      <div class="endpoint-example"><code>curl "https://madridapie.ciberimaginario.cloud/api/accidentes?cod_barrio=115&tipo_persona=Peatón&year=2024"</code></div>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/correlaciones</span>
+      <p class="endpoint-desc">Matriz completa de correlaciones (Pearson) entre predictores y outcomes, con p-valores.</p>
+      <div class="endpoint-example"><code>curl https://madridapie.ciberimaginario.cloud/api/correlaciones</code></div>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/modelo</span>
+      <p class="endpoint-desc">Resultados de la regresión múltiple OLS y del Random Forest (importancias por permutación).</p>
+      <div class="endpoint-example"><code>curl https://madridapie.ciberimaginario.cloud/api/modelo</code></div>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/serie_anual</span>
+      <p class="endpoint-desc">Serie temporal 2019-2025 a nivel ciudad: total, peatones, fallecidos.</p>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/serie_horaria</span>
+      <p class="endpoint-desc">Distribución de accidentes por franja horaria (0-23).</p>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/geojson</span>
+      <p class="endpoint-desc">
+        GeoJSON de los 131 barrios (EPSG:4326) con todas las métricas embebidas en properties.
+        Preparado para cargarlo directamente en Leaflet, QGIS, Mapbox o ArcGIS.
+      </p>
+    </div>
+
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/api/descarga/&lt;formato&gt;</span>
+      <p class="endpoint-desc">
+        Descarga el dataset procesado completo. Formatos: <code>csv</code> o <code>json</code>.
+      </p>
+      <div class="endpoint-example">
+        <code>curl -O https://madridapie.ciberimaginario.cloud/api/descarga/csv</code>
+      </div>
+    </div>
+
+    <h3>PDF de cada barrio</h3>
+    <div class="endpoint">
+      <span class="endpoint-method">GET</span>
+      <span class="endpoint-path">/barrio/&lt;cod_barrio&gt;/informe.pdf</span>
+      <p class="endpoint-desc">Genera dinámicamente un informe PDF completo del barrio con sus indicadores, evolución y tipos de accidente.</p>
+    </div>
+
+    <h3>Ejemplo de uso en Python</h3>
+    <pre class="endpoint-example">import requests
+
+# Obtener los 131 barrios
+r = requests.get("https://madridapie.ciberimaginario.cloud/api/barrios")
+data = r.json()
+print(f"Barrios: {data['n']}")
+
+# Filtrar peatones atropellados en Puerta Bonita en 2024
+r = requests.get("https://madridapie.ciberimaginario.cloud/api/accidentes",
+    params={"cod_barrio": 115, "tipo_persona": "Peatón", "year": 2024})
+for acc in r.json()["accidentes"][:5]:
+    print(acc["fecha"], acc["tipo_accidente"], acc["gravedad_nivel"])</pre>
+
+    <h3>Licencia y atribución</h3>
+    <p>
+      Los datos originales son del Ayuntamiento de Madrid (<a href="https://datos.madrid.es" target="_blank" rel="noopener">datos.madrid.es</a>),
+      licencia CC BY 4.0. El procesamiento y análisis son del Grupo Ciberimaginario (URJC),
+      licencia CC BY 4.0. Al reutilizar los datos, por favor cita:
+    </p>
+    <p class="endpoint-example">
+      Gertrudix Moreno, Mario y Gertrudix, Manuel. (2026). <em>Madrid a pie: desigualdad en la siniestralidad
+      peatonal</em>. Dataevidence.tech y Grupo Ciberimaginario, Universidad Rey Juan Carlos. Sobre datos del
+      Ayuntamiento de Madrid (CC BY 4.0). https://madridapie.ciberimaginario.cloud
+    </p>
+  </div>
+</section>
+{% endblock %}

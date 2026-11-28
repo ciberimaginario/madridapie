@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% from 'partials/icons.html' import icon %}
+
+{% block title %}Metodología · {{ site_name }}{% endblock %}
+
+{% block content %}
+<section>
+  <div class="container-narrow">
+    <div class="section-heading" style="text-align: left;">
+      <div class="kicker">Cómo se ha hecho el estudio</div>
+      <h2>Metodología</h2>
+    </div>
+
+    <h3>Pregunta de investigación</h3>
+    <p>
+      ¿La siniestralidad peatonal en Madrid se distribuye de forma homogénea entre sus 131 barrios,
+      o es un riesgo socialmente desigual? ¿Qué factores socioeconómicos predicen la exposición
+      relativa del peatón al accidente y la severidad de sus consecuencias?
+    </p>
+
+    <h3>Conjuntos de datos reutilizados</h3>
+    <p>Todas las fuentes proceden del portal oficial
+       <a href="https://datos.madrid.es" target="_blank" rel="noopener">datos.madrid.es</a>,
+       bajo licencia Creative Commons Attribution 4.0 (CC BY 4.0):</p>
+
+    <ol class="dataset-list">
+      <li>
+        <strong>Accidentes de tráfico de la ciudad de Madrid (2019-2025)</strong>
+        Dataset oficial <code>300228</code> del Ayuntamiento de Madrid. Un registro por persona
+        implicada en accidente, tal como queda inscrito por la Policía Municipal. Los ficheros de
+        2019 en adelante incluyen coordenadas UTM ETRS89 zona 30N, tipo de accidente, tipo de persona
+        (peatón, conductor, pasajero, ciclista), lesividad, rango de edad, sexo, estado meteorológico
+        y positivos de alcohol/droga. Se han procesado los 7 ficheros anuales (CSV y XLSX según
+        disponibilidad oficial):
+        <br>
+        <small>
+          <a href="https://datos.madrid.es/portal/site/egob/menuitem.c05c1f754a33a9fbe4b2e4b284f1a5a0/?vgnextoid=7c2843010d9c3610VgnVCM2000001f4a900aRCRD&vgnextchannel=374512b9ace9f310VgnVCM100000171f5a0aRCRD&vgnextfmt=default" target="_blank" rel="noopener">
+            {{ icon('external-link') }} Ficha del conjunto en el portal
+          </a>
+        </small>
+      </li>
+      <li>
+        <strong>Panel de indicadores de distritos y barrios de Madrid</strong>
+        Dataset oficial <code>300087</code>, edición 2023. Elaborado por la Subdirección General de
+        Desconcentración, Acción Territorial y Estudios. Más de 100 indicadores por barrio agrupados
+        en 18 categorías: población, economía, empleo, educación, salud, vivienda, seguridad, medio
+        ambiente, vulnerabilidad (IGUALA), calidad de vida, participación ciudadana, entre otros.
+        El fichero CSV en formato largo contiene 116.908 filas con series temporales desde 2008.
+        <br>
+        <small>
+          <a href="https://datos.madrid.es/portal/site/egob/menuitem.c05c1f754a33a9fbe4b2e4b284f1a5a0/?vgnextoid=71359583a773a510VgnVCM2000001f4a900aRCRD" target="_blank" rel="noopener">
+            {{ icon('external-link') }} Ficha del conjunto en el portal
+          </a>
+        </small>
+      </li>
+      <li>
+        <strong>Barrios municipales de Madrid (geometrías oficiales)</strong>
+        Dataset oficial <code>300496</code>, versión v3.4.1 del Nomenclátor. Shapefile con los 131
+        polígonos oficiales en sistema de referencia EPSG:25830 (ETRS89 / UTM zona 30N), el mismo
+        CRS en el que vienen las coordenadas del dataset de accidentes, lo que permite el
+        <em>spatial join</em> sin reproyección.
+        <br>
+        <small>
+          <a href="https://datos.madrid.es/portal/site/egob/menuitem.c05c1f754a33a9fbe4b2e4b284f1a5a0/?vgnextoid=46b55cde99be2210VgnVCM1000000b205a0aRCRD" target="_blank" rel="noopener">
+            {{ icon('external-link') }} Ficha del conjunto en el portal
+          </a>
+        </small>
+      </li>
+    </ol>
+
+    <p class="text-small text-muted">
+      <strong>Nota clave:</strong> el portal oficial advierte explícitamente que «actualmente no se
+      dispone de datos por barrio» en el dataset de accidentes. La asignación barrio a barrio es
+      una aportación propia del proyecto mediante el <em>spatial join</em> sobre las geometrías
+      oficiales. Ese cruce es lo que habilita todo el análisis posterior.
+    </p>
+
+    <h3>Pipeline ETL</h3>
+
+    <h4>1. Ingesta y normalización</h4>
+    <p>
+      Se cargaron 7 CSV/XLSX anuales (2019-2025) con encoding UTF-8-sig. El fichero oficial del año
+      2020 se descargó en formato XLSX porque la versión CSV del portal contenía un problema de
+      delimitadores. Se aplicó deduplicación sobre la tupla <code>(num_expediente, tipo_persona,
+      cod_lesividad, rango_edad, sexo, coordenadas)</code>. Resultado: <strong>312.230 registros
+      únicos</strong> entre enero de 2019 y febrero de 2026 (en el momento de la descarga, el
+      fichero de 2026 ya incluía sus dos primeros meses). El análisis se limita a los siete años
+      completos, 2019-2025, que suman unos 304.300 registros.
+    </p>
+
+    <h4>2. Asignación a barrio (spatial join)</h4>
+    <p>
+      Como los datos oficiales no incluyen el barrio, se realizó un <em>spatial join</em> entre
+      las coordenadas UTM de cada accidente y los polígonos oficiales de los 131 barrios (mismo CRS
+      EPSG:25830). Tasa de asignación: <strong>99,9%</strong> (unos 200 registros descartados por no tener
+      coordenadas o quedar fuera de los límites de los 131 barrios). Resultado final:
+      <strong>304.061 personas implicadas</strong> asignadas a barrio, de las cuales 10.891 son
+      peatones (87 fallecidos y 1.118 heridos graves). En el conjunto de víctimas hay 205
+      fallecidos y 3.575 heridos graves.
+    </p>
+
+    <h4>3. Cruce con Panel de Indicadores</h4>
+    <p>
+      Se tomó el valor más reciente disponible (2023-2024) para 11 variables clave por barrio:
+      población, superficie, densidad, edad media, % mayores de 65, tamaño del hogar, % migrantes,
+      renta neta media de los hogares (Urban Audit), renta disponible media por persona, tasa de
+      paro registrado e Índice de Vulnerabilidad Territorial Agregado (IGUALA).
+    </p>
+
+    <h3>Indicadores derivados</h3>
+    <p>Para cada uno de los 131 barrios se calcularon:</p>
+    <ul style="margin-left: 20px; margin-bottom: 20px;">
+      <li><strong>Tasa de peatones atropellados / 1.000 hab / año</strong> — exposición peatonal normalizada</li>
+      <li><strong>% peatones sobre total de personas implicadas</strong> — vulnerabilidad relativa</li>
+      <li><strong>Severidad por mil siniestros</strong> — (graves + fallecidos) / total × 1.000</li>
+      <li><strong>Tasa de accidentes totales / 1.000 hab / año</strong> — exposición global</li>
+    </ul>
+
+    <h3>Análisis estadístico</h3>
+
+    <h4>Correlaciones bivariadas</h4>
+    <p>
+      Se calcularon coeficientes de correlación de Pearson <strong>r</strong> entre las
+      variables socioeconómicas y de tráfico y los indicadores de siniestralidad, con test
+      de significancia y n = 131 barrios. Para cada correlación significativa se reporta
+      también el <strong>coeficiente de determinación (R² = r²)</strong>, que indica el
+      porcentaje de varianza del indicador que la variable explicativa explica por sí
+      sola. Por ejemplo, <em>r</em> = −0,591 entre intensidad de tráfico y % peatones
+      implicados equivale a <em>R²</em> = 0,349, es decir, esa variable explica el 34,9%
+      de la varianza.
+    </p>
+
+    <h4>Desigualdad espacial (Gini)</h4>
+    <p>
+      Se calculó el coeficiente de Gini espacial del % de peatones atropellados por barrio,
+      comparándolo con el de la renta por persona como referencia. Un Gini cercano a 0 indica
+      distribución igualitaria; cercano a 1 indica máxima concentración.
+    </p>
+
+    <h4>Regresión múltiple OLS</h4>
+    <p>
+      Modelo lineal con predictores estandarizados (z-scores) sobre cada indicador de
+      siniestralidad. Se reportan tres métricas:
+    </p>
+    <ul style="margin-left: 20px; margin-bottom: 16px;">
+      <li><strong>R²</strong> — varianza total explicada por el modelo</li>
+      <li><strong>R² ajustado</strong> — penaliza el número de predictores y el tamaño
+          muestral; es la métrica más conservadora y la que reportamos cuando comparamos
+          modelos con distinto número de variables</li>
+      <li><strong>F y p-valor de F</strong> — significación global del modelo</li>
+    </ul>
+    <p>
+      Para cada predictor individual se reporta su coeficiente <strong>β estandarizado</strong>
+      (interpretable como "cuántas desviaciones típicas cambia el outcome por cada
+      desviación típica del predictor"), el valor p individual y se marca su significación
+      estadística (p < 0,05). Implementado con <code>statsmodels</code>.
+    </p>
+    <p>
+      <strong>Una nota importante sobre la interpretación multivariada:</strong> en presencia
+      de variables correlacionadas entre sí (por ejemplo, renta de hogares e ingresos por
+      persona, o intensidad de tráfico y velocidad), el modelo OLS reparte la varianza entre
+      ellas. Esto puede hacer que correlaciones bivariadas significativas pierdan
+      significación individual en el modelo multivariado, sin que ello implique que la
+      relación no exista. Lo que se mantiene es la varianza explicada por el conjunto.
+    </p>
+
+    <h4>Modelo predictivo Random Forest</h4>
+    <p>
+      Ensemble de 500 árboles muy regularizado (profundidad máxima 3, mínimo 8 muestras por hoja)
+      entrenado con <code>scikit-learn</code> y validado con 5-fold cross-validation. Se calcula
+      la importancia de variables por permutación (15 repeticiones), más robusta que la importancia
+      tradicional de Gini de scikit-learn. Dada la limitada n=131, el modelo lineal OLS resulta
+      más interpretable y no se ve superado por el RF en este caso.
+    </p>
+
+    <h3>Limitaciones</h3>
+    <p>
+      El análisis se basa en accidentes <strong>registrados por la Policía Municipal</strong>, lo
+      cual excluye caídas y sucesos sin intervención policial. Los indicadores socioeconómicos
+      corresponden al último año disponible (2023-2024) y pueden no reflejar cambios recientes. La
+      relación causal (renta → siniestralidad) no se prueba, solo la asociación. Las correlaciones
+      no implican causalidad; pueden existir variables latentes (diseño viario, calidad de aceras,
+      volumen de tráfico motorizado) que medien ambas.
+    </p>
+    <p>
+      Los datos de tráfico (intensidad y velocidad) proceden de un único mes, <strong>febrero de
+      2026</strong>, mientras que los accidentes cubren 2019-2025: se usan como retrato de la
+      estructura del tráfico de cada barrio, no como la situación exacta de cada año. La
+      intensidad se expresa en vehículos por hora. La velocidad solo se mide en 49 barrios y, en
+      muchos, procede de pocas estaciones situadas en vías rápidas: en Atocha, los 73 km/h
+      corresponden a las dos estaciones del barrio que la miden, ambas en la M-30.
+    </p>
+    <p>
+      Quedan fuera del análisis variables prometedoras como la <strong>densidad de carriles
+      bici</strong>, los pasos de peatones señalizados, la temporalidad del semáforo, la
+      iluminación urbana o la presencia de transporte público. La incorporación de estas
+      capas es una <strong>línea futura natural</strong> de la investigación, especialmente
+      relevante para evaluar el impacto efectivo de las políticas de pacificación del
+      tráfico (modelo Ciudades 30) en barrios concretos.
+    </p>
+    <p>
+      Tampoco se ha realizado un estudio <strong>antes/después</strong> de la reforma del
+      Reglamento General de Circulación (Real Decreto 970/2020), que entró en vigor en
+      mayo de 2021. Compararse el impacto de la reforma sobre la siniestralidad peatonal
+      requeriría aislar series temporales pre y post, controlando por la pandemia (2020-21).
+      Es otra línea futura.
+    </p>
+
+    <h3>Reproducibilidad</h3>
+    <p>
+      Todo el pipeline es reproducible. Los 3 scripts de ETL están disponibles en el repositorio
+      del proyecto, junto con los hallazgos en formato JSON y CSV. La API REST permite consultar
+      los mismos datos que alimentan esta web. Licencia del código: MIT.
+    </p>
+
+    <h3>Fuentes citadas</h3>
+    <p>El reportaje y la metodología citan los siguientes trabajos, ordenados alfabéticamente.
+       Formato APA, con enlace verificado:</p>
+    <ul class="dataset-list" style="font-size: 0.95rem;">
+      <li>
+        <strong>Ayuntamiento de Madrid (2025).</strong>
+        <em>Memoria de siniestralidad vial de la ciudad de Madrid 2024</em>.
+        Área de Gobierno de Vicealcaldía, Portavoz, Seguridad y Emergencias.<br>
+        <a href="https://www.madrid.es/UnidadesDescentralizadas/Seguridad/SeguridadVial/ficheros/Memoria%20de%20siniestralidad%20vial%20de%20la%20ciudad%20de%20Madrid%202024.pdf" target="_blank" rel="noopener">www.madrid.es</a>
+      </li>
+      <li>
+        <strong>Boletín Oficial del Estado (2008).</strong>
+        <em>Orden FOM/3053/2008, de 23 de septiembre, por la que se aprueba la Instrucción
+        Técnica para la instalación de reductores de velocidad y bandas transversales de
+        alerta en carreteras de la Red de Carreteras del Estado</em>.<br>
+        <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2008-17255" target="_blank" rel="noopener">www.boe.es</a>
+      </li>
+      <li>
+        <strong>CESVIMAP (2025).</strong>
+        <em>Investigación de accidentes de tráfico: atropellos</em>.
+        Centro de Experimentación y Seguridad Vial Mapfre.<br>
+        <a href="https://www.cesvimap.com/media/2025/07/Investigacion-de-accidentes-de-trafico-en-atropellos.pdf" target="_blank" rel="noopener">www.cesvimap.com</a>
+      </li>
+      <li>
+        <strong>Dirección General de Tráfico (2021).</strong>
+        <em>Ciudades 30: recomendaciones para entornos urbanos seguros</em>.
+        Ministerio del Interior — Subdirección General de Vehículos.<br>
+        <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/Images/muevete-con-seguridad/tecnologia-e-innovacion-en-carretera/recomendaciones-en-entornos-interurbanos/Ciudades30_.pdf" target="_blank" rel="noopener">www.dgt.es — Ciudades 30 (PDF)</a>
+      </li>
+      <li>
+        <strong>Dirección General de Tráfico (2025).</strong>
+        <em>Atropellos en pasos de peatones: balance y campaña preventiva</em>.
+        Sala de prensa DGT.<br>
+        <a href="https://www.dgt.es/comunicacion/noticias/20250516-atropellos-en-pasos-de-peatones/" target="_blank" rel="noopener">www.dgt.es</a>
+      </li>
+      <li>
+        <strong>Dirección General de Tráfico (2025).</strong>
+        <em>Informe de cierre de siniestralidad vial 2025</em>. Ministerio del Interior.<br>
+        <a href="https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/24h/INF_CIERRE_2025_v3_FINAL.pdf" target="_blank" rel="noopener">www.dgt.es</a>
+      </li>
+      <li>
+        <strong>El Periódico de España (2025, 24 de septiembre).</strong>
+        Atropellos en España: la mayoría en Madrid, lugares más mortales.<br>
+        <a href="https://www.epe.es/es/madrid/20250924/atropellos-espana-mayoria-madrid-lugares-mas-mortales-121881595" target="_blank" rel="noopener">www.epe.es</a>
+      </li>
+      <li>
+        <strong>Gálvez Román, R. (2011).</strong>
+        <em>Simulación de un atropello mediante LS-DYNA</em> [Proyecto Fin de Carrera].
+        Departamento de Ingeniería Mecánica, Universidad Carlos III de Madrid.<br>
+        <a href="https://e-archivo.uc3m.es/rest/api/core/bitstreams/ea4af1ca-4f69-491a-87f7-1acd09eb4fb6/content" target="_blank" rel="noopener">e-archivo.uc3m.es</a>
+      </li>
+      <li>
+        <strong>Gobierno de España (2020).</strong>
+        <em>Real Decreto 970/2020, de 10 de noviembre, por el que se modifican el
+        Reglamento General de Circulación y el Reglamento General de Vehículos en materia
+        de medidas urbanas de tráfico</em>. BOE núm. 297.<br>
+        <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2020-14048" target="_blank" rel="noopener">www.boe.es</a>
+      </li>
+      <li>
+        <strong>Infocop / Consejo General de la Psicología (2024).</strong>
+        <em>Consecuencias psicológicas, físicas y socioeconómicas de los accidentes de
+        tráfico</em>.<br>
+        <a href="https://www.infocop.es/consecuencias-psicologicas-fisicas-y-socioeconomicas-de-los-accidentes-de-trafico-2/" target="_blank" rel="noopener">www.infocop.es</a>
+      </li>
+      <li>
+        <strong>Línea Directa Aseguradora (2024).</strong>
+        Casi 3.500 peatones murieron atropellados en España en la última década.
+        Sala de Prensa.<br>
+        <a href="https://www.lineadirectaaseguradora.com/sala-de-prensa/-/casi-3.500-peatones-murieron-atropellados-en-espa-c3-b1a-en-la-c3-baltima-d-c3-a9cada-1-de-cada-5-fallecidos-en-accidente-de-tr-c3-a1fico." target="_blank" rel="noopener">www.lineadirectaaseguradora.com</a>
+      </li>
+      <li>
+        <strong>RACE &amp; Goodyear (2015).</strong>
+        <em>Atropellos en zona urbana: estudio sobre seguridad peatonal en España</em>.
+        Real Automóvil Club de España.<br>
+        <a href="https://www.race.es/wp-content/uploads/2015/10/Informe%20RACE-GOODYEAR-Atropellos-en-zona-urbana-2015.pdf" target="_blank" rel="noopener">www.race.es</a>
+      </li>
+      <li>
+        <strong>Valenzuela Martínez, M. (2020).</strong>
+        <em>Factores asociados a la letalidad de los peatones tras sufrir un atropello</em>
+        [Tesis doctoral]. Departamento de Medicina Preventiva y Salud Pública, Universidad
+        de Granada.<br>
+        <a href="https://hdl.handle.net/10481/65382" target="_blank" rel="noopener">hdl.handle.net/10481/65382</a>
+      </li>
+      <li>
+        <strong>World Health Organization (2018).</strong>
+        <em>Global status report on road safety 2018</em>. WHO Press, Ginebra.<br>
+        <a href="https://www.who.int/publications/i/item/9789241565684" target="_blank" rel="noopener">www.who.int</a>
+      </li>
+    </ul>
+
+    <div class="pullquote">
+      Este estudio no busca demostrar causalidad, sino <em>hacer visible una geografía social</em>
+      que los datos oficiales ya contenían pero que no estaba articulada en una narrativa accesible.
+    </div>
+  </div>
+</section>
+{% endblock %}

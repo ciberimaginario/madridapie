@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Mapa · {{ site_name }}{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+{% endblock %}
+
+{% block content %}
+<section class="compact">
+  <div class="container">
+    <div class="section-heading" style="text-align: left; margin-bottom: 20px;">
+      <div class="kicker">Visualización</div>
+      <h2>Mapa coroplético de los 131 barrios</h2>
+      <p class="text-muted">Pincha en un barrio para ver su ficha. Cambia el indicador visualizado con los botones de la izquierda.</p>
+    </div>
+
+    <div class="map-controls">
+      <span class="map-control-label">Siniestralidad:</span>
+      <button class="map-control-btn active" data-metric="pct_peatones">
+        % peatones sobre total
+      </button>
+      <button class="map-control-btn" data-metric="severidad_por_mil">
+        Severidad (graves+fallecidos / 1.000)
+      </button>
+      <button class="map-control-btn" data-metric="tasa_peaton_1000_ano">
+        Tasa peatones / 1.000 hab / año
+      </button>
+    </div>
+
+    <div class="map-controls">
+      <span class="map-control-label">Socioeconómico:</span>
+      <button class="map-control-btn" data-metric="renta_persona">
+        Renta media por persona (€)
+      </button>
+      <button class="map-control-btn" data-metric="renta_hogares">
+        Renta neta hogares (Urban Audit)
+      </button>
+      <button class="map-control-btn" data-metric="tasa_paro">
+        Tasa de paro (%)
+      </button>
+      <button class="map-control-btn" data-metric="indice_vuln">
+        Índice de vulnerabilidad
+      </button>
+    </div>
+
+    <div class="map-controls">
+      <span class="map-control-label">Tráfico y diseño viario:</span>
+      <button class="map-control-btn" data-metric="intensidad_media">
+        Intensidad de tráfico (veh/15min)
+      </button>
+      <button class="map-control-btn" data-metric="vmed_pond">
+        Velocidad media (km/h)
+      </button>
+      <button class="map-control-btn" data-metric="ancho_medio_pond">
+        Ancho medio de calzada (m)
+      </button>
+      <button class="map-control-btn" data-metric="n_carriles_pond">
+        Nº de carriles ponderado
+      </button>
+    </div>
+
+    <div id="mapa-leaflet"></div>
+
+    <p class="text-small text-muted mt-4">
+      Datos: accidentes de tráfico de Madrid 2019-2025 (Ayuntamiento de Madrid) asignados a
+      barrio mediante <em>spatial join</em> con las geometrías oficiales del Geoportal
+      (Nomenclátor v3.4.1, EPSG:25830). Indicadores socioeconómicos del Panel de Distritos
+      y Barrios 2023. Indicadores de tráfico (intensidad y velocidad) del histórico de
+      tráfico (5.070 estaciones, febrero 2026). Ancho de calzada del SIG Municipal
+      (ArcGIS REST). Carriles del dataset 300723. La velocidad solo está disponible para
+      los barrios atravesados por estaciones que la miden (49 de 131).
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+{% endblock %}

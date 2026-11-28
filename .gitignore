@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
+venv/
+*.log
+.DS_Store
+data_real/
+/home/claude/
+node_modules/
+dist/
+
+# Archivos grandes que no van al repositorio
+data_extra/trafico/ancho_viario.geojson
+app/static/video/*.mp4
