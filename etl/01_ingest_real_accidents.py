@@ -27,8 +27,10 @@ import glob
 import pandas as pd
 from pathlib import Path
 
-SRC_DIR  = Path("/home/claude/datos_reales/accidentes")
-OUT_DIR  = Path("/home/claude/madrid_vertical_v2/data_real")
+ROOT = Path(__file__).resolve().parent.parent  # raíz del repositorio
+FUENTES = ROOT / "datos_reales"  # ficheros originales del Ayuntamiento (no van en git)
+SRC_DIR  = FUENTES / "accidentes"
+OUT_DIR  = ROOT / "data_real"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Mapeo oficial de lesividad según PDF Nov 2023

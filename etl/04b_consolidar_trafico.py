@@ -9,8 +9,9 @@ Si falta alguno, usa NaN — el ETL principal trabaja con datos parciales tambi�
 import pandas as pd
 from pathlib import Path
 
-DATA_TRAFICO = Path("/home/claude/datos_reales/trafico")
-OUT = Path("/home/claude/madrid_vertical_v2/data_real/trafico_por_barrio.csv")
+ROOT = Path(__file__).resolve().parent.parent  # raíz del repositorio
+DATA_TRAFICO = ROOT / "data_extra" / "trafico"  # CSV intermedios incluidos en el repositorio
+OUT = ROOT / "data_real" / "trafico_por_barrio.csv"
 
 
 def main():
@@ -19,7 +20,7 @@ def main():
     print("="*70)
 
     # Base: 131 barrios desde la BD existente
-    df_base = pd.read_csv("/home/claude/madrid_vertical_v2/data_real/barrios_real_final.csv")
+    df_base = pd.read_csv(ROOT / "data_real" / "barrios_real_final.csv")
     df = df_base[["cod_barrio", "nom_barrio"]].copy()
     print(f"\nBase: {len(df)} barrios")
 

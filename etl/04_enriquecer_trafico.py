@@ -18,9 +18,10 @@ from pathlib import Path
 import warnings
 warnings.filterwarnings("ignore")
 
-ROOT = Path("/home/claude/madrid_vertical_v2")
-TRAFICO = Path("/home/claude/datos_reales/trafico")
-BARRIOS_SHP = "/home/claude/datos_reales/barrios/BARRIOS.shp"
+ROOT = Path(__file__).resolve().parent.parent  # raíz del repositorio
+FUENTES = ROOT / "datos_reales"  # ficheros originales del Ayuntamiento (no van en git)
+TRAFICO = FUENTES / "trafico"
+BARRIOS_SHP = str(FUENTES / "barrios" / "BARRIOS.shp")
 
 OUT = ROOT / "data_real" / "trafico_por_barrio.csv"
 OUT.parent.mkdir(parents=True, exist_ok=True)

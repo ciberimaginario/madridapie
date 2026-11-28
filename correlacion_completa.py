@@ -4,12 +4,15 @@ import urllib.request
 import json
 from scipy import stats
 import statsmodels.api as sm
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent  # raíz del repositorio
 
 print("[1/4] Cargando datos...")
 with urllib.request.urlopen("http://127.0.0.1:5080/api/barrios") as r:
     df_barrios = pd.DataFrame(json.load(r)["barrios"])
-df_ancho = pd.read_csv("data_extra/trafico/ancho_por_barrio.csv")
-df_trafico = pd.read_csv("data_extra/trafico/trafico_basico_por_barrio.csv")
+df_ancho = pd.read_csv(str(ROOT / "data_extra/trafico/ancho_por_barrio.csv"))
+df_trafico = pd.read_csv(str(ROOT / "data_extra/trafico/trafico_basico_por_barrio.csv"))
 print(f"      {len(df_barrios)} barrios | ancho: {len(df_ancho)} | tráfico: {len(df_trafico)}")
 
 print("\n[2/4] Merge...")

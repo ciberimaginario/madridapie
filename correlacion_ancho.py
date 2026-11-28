@@ -3,9 +3,12 @@ import pandas as pd
 import urllib.request
 import json
 from scipy import stats
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent  # raíz del repositorio
 
 print("[1/3] Cargando datos...")
-df_ancho = pd.read_csv("data_extra/trafico/ancho_por_barrio.csv")
+df_ancho = pd.read_csv(str(ROOT / "data_extra/trafico/ancho_por_barrio.csv"))
 print(f"      Ancho: {len(df_ancho)} barrios")
 
 print("[2/3] Descargando datos de barrios desde la API...")

@@ -10,7 +10,7 @@ sin reproyecciones.
 
 Input:
   - data_real/accidentes_real.parquet  (generado por 01_ingest_real_accidents.py)
-  - /home/claude/datos_reales/barrios/BARRIOS.shp
+  - datos_reales/barrios/BARRIOS.shp
 
 Output:
   - data_real/accidentes_con_barrio.parquet  (con columnas COD_BAR, NOMBRE, CODDIS, NOMDIS)
@@ -22,8 +22,10 @@ import pandas as pd
 import geopandas as gpd
 from shapely.geometry import Point
 
-DATA = Path("/home/claude/madrid_vertical_v2/data_real")
-SHP  = "/home/claude/datos_reales/barrios/BARRIOS.shp"
+ROOT = Path(__file__).resolve().parent.parent  # raíz del repositorio
+FUENTES = ROOT / "datos_reales"  # ficheros originales del Ayuntamiento (no van en git)
+DATA = ROOT / "data_real"
+SHP  = str(FUENTES / "barrios" / "BARRIOS.shp")
 
 
 def main():

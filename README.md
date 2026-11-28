@@ -87,13 +87,30 @@ python3 etl/01_ingest_real_accidents.py
 python3 etl/02_spatial_join.py
 python3 etl/04_enriquecer_trafico.py   # o 04b_consolidar_trafico.py con los CSV intermedios
 python3 etl/03_build_database.py
-# Los scripts usan rutas absolutas del entorno en que se generaron
-# (/home/claude/...): ajústalas al principio de cada script.
+# Las rutas son relativas a la raíz del repositorio: se pueden lanzar desde cualquier carpeta.
 
 # Arrancar en modo desarrollo
 python3 wsgi.py
 # → http://localhost:5080
 ```
+
+### Ficheros fuente para el ETL
+
+Los scripts leen los datos originales de una carpeta `datos_reales/` en la raíz del
+repositorio (no va en git; se descarga de datos.madrid.es):
+
+```
+datos_reales/
+├── accidentes/   # CSV/XLSX anuales de accidentes (dataset 300228)
+├── barrios/      # BARRIOS.shp y sus ficheros (dataset 300496)
+├── panel/        # 300087-0-indicadores-distritos-csv.csv
+└── trafico/      # ancho_viario.geojson, numero_carriles_calle.shp,
+                  # 300275-4-cruces-semaforizados-geo.geo, 02-2026.csv,
+                  # pmed_ubicacion_03-2026.shp (datasets 300723, 300275, 208627)
+```
+
+Los resultados intermedios se escriben en `data_real/` y la base final en `app/static/data/`.
+`04b_consolidar_trafico.py` usa los CSV intermedios incluidos en `data_extra/trafico/`.
 
 ## Despliegue en VPS con Docker + Nginx
 

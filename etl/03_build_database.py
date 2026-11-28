@@ -5,8 +5,8 @@ que la aplicación Flask consumirá.
 Input:
   - data_real/accidentes_con_barrio.parquet (312.061 registros con barrio asignado)
   - data_real/barrios_real_final.csv        (131 barrios con métricas e indicadores)
-  - /home/claude/datos_reales/barrios/BARRIOS.shp (geometría oficial)
-  - /home/claude/datos_reales/panel/300087-0-indicadores-distritos-csv.csv
+  - datos_reales/barrios/BARRIOS.shp (geometría oficial)
+  - datos_reales/panel/300087-0-indicadores-distritos-csv.csv
 
 Output:
   - app/static/data/madrid_vertical.duckdb   (BD consumida por Flask)
@@ -29,10 +29,11 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import KFold, cross_val_score
 from sklearn.inspection import permutation_importance
 
-ROOT = Path("/home/claude/madrid_vertical_v2")
+ROOT = Path(__file__).resolve().parent.parent  # raíz del repositorio
+FUENTES = ROOT / "datos_reales"  # ficheros originales del Ayuntamiento (no van en git)
 DATA_REAL = ROOT / "data_real"
-PANEL_CSV = Path("/home/claude/datos_reales/panel/300087-0-indicadores-distritos-csv.csv")
-SHP_PATH  = "/home/claude/datos_reales/barrios/BARRIOS.shp"
+PANEL_CSV = FUENTES / "panel" / "300087-0-indicadores-distritos-csv.csv"
+SHP_PATH  = str(FUENTES / "barrios" / "BARRIOS.shp")
 
 OUT_DB    = ROOT / "app/static/data/madrid_vertical.duckdb"
 OUT_GEO   = ROOT / "app/static/data/barrios.geojson"

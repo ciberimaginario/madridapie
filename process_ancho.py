@@ -2,9 +2,12 @@
 import pandas as pd
 import geopandas as gpd
 import numpy as np
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent  # raíz del repositorio
 
 print("[1/5] Cargando ancho_viario.geojson (127 MB)...")
-gdf_viario = gpd.read_file("data_extra/trafico/ancho_viario.geojson")
+gdf_viario = gpd.read_file(str(ROOT / "data_extra/trafico/ancho_viario.geojson"))
 print(f"      CRS original: {gdf_viario.crs}")
 
 # REPROYECTAR a EPSG:25830 (UTM ETRS89 zona 30N) para cálculos métricos
@@ -18,7 +21,7 @@ gdf_viario["area_m2"] = gdf_viario.geometry.area
 print(f"      Área total viaria: {gdf_viario['area_m2'].sum()/1e6:.1f} km²")
 
 print("\n[2/5] Cargando barrios oficiales...")
-gdf_barrios = gpd.read_file("app/static/data/barrios.geojson")
+gdf_barrios = gpd.read_file(str(ROOT / "app/static/data/barrios.geojson"))
 if gdf_barrios.crs.to_epsg() == 4326:
     gdf_barrios = gdf_barrios.to_crs("EPSG:25830")
 print(f"      {len(gdf_barrios)} barrios | CRS: {gdf_barrios.crs}")
@@ -63,7 +66,7 @@ for cod, grupo in joined_ok.groupby("cod_barrio"):
     })
 
 df_out = pd.DataFrame(resultados).sort_values("ancho_medio_pond", ascending=False)
-df_out.to_csv("data_extra/trafico/ancho_por_barrio.csv", index=False, encoding="utf-8")
+df_out.to_csv(str(ROOT / "data_extra/trafico/ancho_por_barrio.csv"), index=False, encoding="utf-8")
 
 print(f"\n✓ Generado: data_extra/trafico/ancho_por_barrio.csv ({len(df_out)} barrios)")
 print("\n=== TOP 10 barrios con CALLES MÁS ANCHAS ===")
