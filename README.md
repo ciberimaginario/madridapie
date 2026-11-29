@@ -98,7 +98,8 @@ python3 wsgi.py
 ### Ficheros fuente para el ETL
 
 Los scripts leen los datos originales de una carpeta `datos_reales/` en la raíz del
-repositorio (no va en git; se descarga de datos.madrid.es):
+repositorio. Solo `barrios/` y `panel/` están incluidas; el resto se descarga de
+datos.madrid.es:
 
 ```
 datos_reales/
@@ -115,11 +116,11 @@ Los resultados intermedios se escriben en `data_real/` y la base final en `app/s
 ### Regenerar la base con los intermedios
 
 El repositorio incluye los intermedios del ETL, así que no hace falta ejecutar `01`, `02`
-ni `04` (accidentes, tráfico y ancho viario). Para el paso final, `03_build_database.py`,
-solo se necesitan dos fuentes del Ayuntamiento en `datos_reales/`:
+ni `04` (accidentes, tráfico y ancho viario), y también las dos fuentes del Ayuntamiento
+que usa el paso final, `03_build_database.py`. La base se rehace sin descargar nada:
 
-- `datos_reales/barrios/BARRIOS.shp` (y sus ficheros), del dataset 300496.
-- `datos_reales/panel/300087-0-indicadores-distritos-csv.csv`, del dataset 300087.
+- `datos_reales/barrios/BARRIOS.shp` (y sus ficheros) — dataset 300496, Nomenclátor (descargado en abril de 2026).
+- `datos_reales/panel/300087-0-indicadores-distritos-csv.csv` — dataset 300087 (30 MB).
 
 Intermedios incluidos:
 

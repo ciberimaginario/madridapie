@@ -17,4 +17,7 @@ dist/
 # Archivos grandes que no van al repositorio
 data_extra/trafico/ancho_viario.geojson
 app/static/video/*.mp4
-datos_reales/
+# datos_reales/: fuentes del Ayuntamiento; solo van las dos que necesita el script 03
+datos_reales/*
+!datos_reales/barrios/
+!datos_reales/panel/
