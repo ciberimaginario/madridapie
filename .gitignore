@@ -6,7 +6,11 @@ __pycache__/
 venv/
 *.log
 .DS_Store
-data_real/
+# data_real/: solo los intermedios necesarios para regenerar la base (scripts 03 y 04b)
+data_real/*
+!data_real/accidentes_con_barrio.parquet
+!data_real/barrios_real_final.csv
+!data_real/trafico_por_barrio.csv
 node_modules/
 dist/
 

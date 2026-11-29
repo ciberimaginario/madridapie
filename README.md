@@ -60,6 +60,7 @@ madrid-vertical/
 │   ├── 04_enriquecer_trafico.py       # Ancho viario, carriles, semáforos y tráfico por barrio
 │   └── 04b_consolidar_trafico.py      # Une los CSV intermedios de tráfico
 ├── data_extra/trafico/                # CSV intermedios de tráfico por barrio
+├── data_real/                         # Intermedios del ETL (parquet de accidentes y CSV por barrio)
 ├── docker/
 │   ├── Dockerfile
 │   └── nginx-madrid-vertical.conf     # Config Nginx para VPS
@@ -110,7 +111,24 @@ datos_reales/
 ```
 
 Los resultados intermedios se escriben en `data_real/` y la base final en `app/static/data/`.
-`04b_consolidar_trafico.py` usa los CSV intermedios incluidos en `data_extra/trafico/`.
+
+### Regenerar la base sin las fuentes originales
+
+El repositorio incluye los intermedios del ETL, así que la base se puede rehacer sin
+descargar nada:
+
+- `data_real/accidentes_con_barrio.parquet` — 312.230 registros (enero 2019 - febrero 2026)
+  con su barrio asignado; salida de `01` + `02`. La base final se limita a 2019-2025
+  (304.061 registros).
+- `data_real/barrios_real_final.csv` — 131 barrios con métricas e indicadores.
+- `data_real/trafico_por_barrio.csv` — variables viarias y de tráfico por barrio; salida de `04`/`04b`.
+- `data_extra/trafico/` — CSV intermedios de ancho viario, tráfico básico y horario que
+  `04b_consolidar_trafico.py` une en `trafico_por_barrio.csv`.
+
+```bash
+python3 etl/04b_consolidar_trafico.py   # opcional: rehace trafico_por_barrio.csv
+python3 etl/03_build_database.py        # rehace app/static/data/
+```
 
 ## Despliegue en VPS con Docker + Nginx
 
