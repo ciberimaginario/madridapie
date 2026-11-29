@@ -1,0 +1,19 @@
+{
+  "title": "Madrid a pie: desigualdad en la siniestralidad peatonal en los 131 barrios de Madrid",
+  "upload_type": "software",
+  "description": "<p>Reportaje de datos y análisis estadístico de la siniestralidad peatonal en Madrid (2019-2025) en sus 131 barrios, construido con datos abiertos del Ayuntamiento de Madrid (datos.madrid.es). El repositorio incluye el pipeline ETL reproducible (ingesta, deduplicación, asignación espacial de cada accidente a su barrio y enriquecimiento con indicadores socioeconómicos y de tráfico), los datos intermedios y derivados, la aplicación web y la API REST.</p><p>Código: licencia MIT. Datos procesados, análisis y textos: CC BY 4.0 (véase DATOS-LICENCIA.md). Datos originales: Ayuntamiento de Madrid, CC BY 4.0.</p><p>Web: https://madridapie.ciberimaginario.cloud</p>",
+  "creators": [
+    {"name": "Gertrudix Moreno, Mario", "affiliation": "Dataevidence.tech"},
+    {"name": "Gertrudix Barrio, Manuel", "affiliation": "Universidad Rey Juan Carlos (Grupo Ciberimaginario)"}
+  ],
+  "contributors": [
+    {"name": "Gertrudix Moreno, Noelia", "affiliation": "Dataevidence.tech", "type": "Other"}
+  ],
+  "license": "mit",
+  "language": "spa",
+  "keywords": ["datos abiertos", "open data", "siniestralidad peatonal", "seguridad vial", "Madrid", "periodismo de datos", "análisis espacial", "desigualdad urbana"],
+  "related_identifiers": [
+    {"identifier": "https://madridapie.ciberimaginario.cloud", "relation": "isSupplementTo", "resource_type": "other"},
+    {"identifier": "https://datos.madrid.es", "relation": "isDerivedFrom", "resource_type": "dataset"}
+  ]
+}

@@ -231,7 +231,7 @@ El vídeo de presentación (`app/static/video/video0.mp4`, 18 MB) tampoco se inc
 ## Licencia
 
 - **Datos originales**: CC BY 4.0 del Ayuntamiento de Madrid.
-- **Datos procesados, análisis y textos**: CC BY 4.0 (`LICENSE-DATOS.md`).
+- **Datos procesados, análisis y textos**: CC BY 4.0 (`DATOS-LICENCIA.md`).
 - **Código fuente**: MIT (`LICENSE`).
 
 ## Autoría
