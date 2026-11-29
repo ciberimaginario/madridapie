@@ -4,6 +4,8 @@ Análisis de los 131 barrios oficiales de Madrid sobre datos abiertos del Ayunta
 
 Web: https://madridapie.ciberimaginario.cloud · API: https://madridapie.ciberimaginario.cloud/api/docs
 
+Vídeo de presentación: [*Mapa de un atropello: la geografía invisible del peatón en Madrid*](https://vimeo.com/1188783546/26b9201014) (Vimeo, 3 min 22 s)
+
 > El proyecto se llamó al principio «Madrid Vertical»; ese nombre sigue en algunos nombres técnicos (carpetas, contenedor, base de datos).
 
 > *"Madrid tiene dos siniestralidades: donde menos se gana, el peatón es
@@ -223,7 +225,8 @@ Todas las fuentes son del portal oficial **datos.madrid.es**:
    (`data_extra/trafico/ancho_viario.geojson`, 127 MB) no está en el repositorio por
    superar el límite de GitHub; su agregado por barrio sí (`ancho_por_barrio.csv`).
 
-El vídeo de presentación (`app/static/video/video0.mp4`, 18 MB) tampoco se incluye.
+El vídeo de presentación (`app/static/video/video0.mp4`, 18 MB) tampoco se incluye; está en
+[Vimeo](https://vimeo.com/1188783546/26b9201014).
 
 ## Licencia
 
