@@ -10,6 +10,7 @@ authors:
     given-names: Manuel
     affiliation: "Universidad Rey Juan Carlos (Grupo Ciberimaginario)"
 license: MIT
+doi: "10.5281/zenodo.24654932"
 repository-code: "https://github.com/ciberimaginario/madridapie"
 url: "https://madridapie.ciberimaginario.cloud"
 version: 1.0.0

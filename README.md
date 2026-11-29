@@ -1,5 +1,7 @@
 # Madrid a pie · Desigualdad en la siniestralidad peatonal
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24654932.svg)](https://doi.org/10.5281/zenodo.24654932)
+
 Análisis de los 131 barrios oficiales de Madrid sobre datos abiertos del Ayuntamiento.
 
 Web: https://madridapie.ciberimaginario.cloud · API: https://madridapie.ciberimaginario.cloud/api/docs
@@ -247,7 +249,9 @@ Dataevidence.tech y Grupo Ciberimaginario · Universidad Rey Juan Carlos · 2026
 Gertrudix Moreno, Mario y Gertrudix, Manuel. (2026). *Madrid a pie: desigualdad en la
 siniestralidad peatonal*. Dataevidence.tech y Grupo Ciberimaginario, Universidad Rey Juan
 Carlos. Sobre datos del Ayuntamiento de Madrid (CC BY 4.0).
-https://madridapie.ciberimaginario.cloud
+https://madridapie.ciberimaginario.cloud. https://doi.org/10.5281/zenodo.24654932
+
+El DOI anterior agrupa todas las versiones; cada versión tiene además su propio DOI (v1.0.0: [10.5281/zenodo.24654933](https://doi.org/10.5281/zenodo.24654933)).
 
 ## Candidatura
 
