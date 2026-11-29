@@ -112,10 +112,16 @@ datos_reales/
 
 Los resultados intermedios se escriben en `data_real/` y la base final en `app/static/data/`.
 
-### Regenerar la base sin las fuentes originales
+### Regenerar la base con los intermedios
 
-El repositorio incluye los intermedios del ETL, así que la base se puede rehacer sin
-descargar nada:
+El repositorio incluye los intermedios del ETL, así que no hace falta ejecutar `01`, `02`
+ni `04` (accidentes, tráfico y ancho viario). Para el paso final, `03_build_database.py`,
+solo se necesitan dos fuentes del Ayuntamiento en `datos_reales/`:
+
+- `datos_reales/barrios/BARRIOS.shp` (y sus ficheros), del dataset 300496.
+- `datos_reales/panel/300087-0-indicadores-distritos-csv.csv`, del dataset 300087.
+
+Intermedios incluidos:
 
 - `data_real/accidentes_con_barrio.parquet` — 312.230 registros (enero 2019 - febrero 2026)
   con su barrio asignado; salida de `01` + `02`. La base final se limita a 2019-2025
@@ -126,9 +132,14 @@ descargar nada:
   `04b_consolidar_trafico.py` une en `trafico_por_barrio.csv`.
 
 ```bash
+pip install -r requirements-etl.txt
 python3 etl/04b_consolidar_trafico.py   # opcional: rehace trafico_por_barrio.csv
 python3 etl/03_build_database.py        # rehace app/static/data/
 ```
+
+Comprobado el 29-11-2026: la base que sale es idéntica a la publicada (las 7 tablas, los
+304.061 accidentes y los 131 barrios). En `summary.json` solo cambia la fecha y, en la cuarta
+decimal, el R² del Random Forest, por la versión de scikit-learn.
 
 ## Despliegue en VPS con Docker + Nginx
 
