@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Madrid Vertical · ranking.js
+   Madrid a pie · ranking.js
    Tabla ordenable, búsqueda y gráficos de dispersión con Plotly
    ========================================================================== */
 

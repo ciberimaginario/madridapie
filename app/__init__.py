@@ -1,5 +1,5 @@
 """
-Madrid Vertical — App factory.
+Madrid a pie — App factory.
 
 Inicializa Flask con configuración, blueprints y context processors.
 """

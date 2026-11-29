@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Madrid Vertical · ficha.js
+   Madrid a pie · ficha.js
    Gráficos y mapa para la ficha individual de un barrio
    ========================================================================== */
 

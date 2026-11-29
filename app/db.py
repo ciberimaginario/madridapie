@@ -1,5 +1,5 @@
 """
-Acceso a la BD DuckDB de Madrid Vertical.
+Acceso a la BD DuckDB de Madrid a pie.
 
 DuckDB maneja connections locales por thread. Usamos un factory de conexiones
 read-only para permitir lecturas concurrentes desde gunicorn con múltiples workers.

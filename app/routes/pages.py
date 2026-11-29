@@ -1,5 +1,5 @@
 """
-Rutas HTML (páginas Jinja2) de Madrid Vertical.
+Rutas HTML (páginas Jinja2) de Madrid a pie.
 """
 from flask import Blueprint, render_template, abort, request
 from ..db import query_all, query_one, query_df

@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-# Madrid Vertical · Deploy script
+# Madrid a pie · Deploy script
 # Ejecutar en el VPS como usuario con permisos sobre docker y /etc/nginx
 # =============================================================================
 set -e
@@ -10,7 +10,7 @@ NGINX_CONF_SRC="${PROJECT_DIR}/docker/nginx-madrid-vertical.conf"
 NGINX_CONF_DST="/etc/nginx/sites-available/madrid-vertical.conf"
 NGINX_CONF_LNK="/etc/nginx/sites-enabled/madrid-vertical.conf"
 
-echo "==> Madrid Vertical · Deploy"
+echo "==> Madrid a pie · Deploy"
 echo "    Directorio del proyecto: ${PROJECT_DIR}"
 echo
 
@@ -75,5 +75,5 @@ echo
 echo "   Comprueba:"
 echo "     docker compose ps"
 echo "     docker compose logs --tail=50 madrid-vertical"
-echo "     curl -I https://madrid-vertical.ciberimaginario.cloud"
+echo "     curl -I https://madridapie.ciberimaginario.cloud"
 echo

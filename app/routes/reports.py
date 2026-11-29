@@ -90,7 +90,7 @@ def informe_barrio(cod_barrio):
     story = []
 
     # Cabecera
-    story.append(Paragraph("MADRID VERTICAL", ParagraphStyle(
+    story.append(Paragraph("MADRID A PIE", ParagraphStyle(
         "h", fontName="Helvetica-Bold", fontSize=10, textColor=C_PRIMARY,
         spaceAfter=0)))
     story.append(Paragraph("Desigualdad en la siniestralidad peatonal",
@@ -227,9 +227,9 @@ def informe_barrio(cod_barrio):
         f"Fuente de datos: Portal de Datos Abiertos del Ayuntamiento de Madrid "
         f"(accidentes de tráfico 2019-2025, Panel de indicadores de distritos y "
         f"barrios 2023) y geometrías del Geoportal. Informe generado "
-        f"automáticamente por Madrid Vertical el {date.today().strftime('%d/%m/%Y')}. "
-        f"Grupo Ciberimaginario · Universidad Rey Juan Carlos. "
-        f"Consulta completa en madrid-vertical.ciberimaginario.cloud",
+        f"automáticamente por Madrid a pie el {date.today().strftime('%d/%m/%Y')}. "
+        f"Dataevidence.tech y Grupo Ciberimaginario · Universidad Rey Juan Carlos. "
+        f"Consulta completa en madridapie.ciberimaginario.cloud",
         styles["MVSmall"]))
 
     doc.build(story)
@@ -237,4 +237,4 @@ def informe_barrio(cod_barrio):
 
     return send_file(buf, mimetype="application/pdf",
                       as_attachment=True,
-                      download_name=f"madrid-vertical_{b['cod_barrio']:03d}_{b['nom_barrio'].replace(' ', '_')}.pdf")
+                      download_name=f"madridapie_{b['cod_barrio']:03d}_{b['nom_barrio'].replace(' ', '_')}.pdf")

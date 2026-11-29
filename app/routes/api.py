@@ -1,5 +1,5 @@
 """
-API REST de Madrid Vertical.
+API REST de Madrid a pie.
 
 Todos los endpoints devuelven JSON y soportan CORS para reutilización
 (criterio valorado por el premio).
@@ -153,4 +153,4 @@ def api_descarga(formato):
         writer.writerows(rows)
     from flask import Response
     return Response(output.getvalue(), mimetype="text/csv",
-                     headers={"Content-Disposition": "attachment; filename=madrid-vertical-barrios.csv"})
+                     headers={"Content-Disposition": "attachment; filename=madridapie-barrios.csv"})

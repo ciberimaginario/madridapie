@@ -1,4 +1,4 @@
-"""Gunicorn configuration for Madrid Vertical."""
+"""Gunicorn configuration for Madrid a pie."""
 import multiprocessing
 import os
 
